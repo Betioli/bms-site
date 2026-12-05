@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 
 /*
  * Duotone Team Roster: a "meet the people" section. A heavy display headline
@@ -20,70 +20,70 @@ import * as React from "react"
  * columns staggered and still. A pause button stops the drift at any time.
  */
 
-export type RosterPreset = "ember" | "cobalt" | "moss" | "mono"
+export type RosterPreset = "ember" | "cobalt" | "moss" | "mono";
 
 export type RosterPalette = {
   /** Darkest colour: the edges of the field and the chips. */
-  ground: string
+  ground: string;
   /** The field between the edge and the glow. */
-  deep: string
+  deep: string;
   /** The hot centre of the field, and the tritone midtone. */
-  hot: string
+  hot: string;
   /** The brightest light in the field. */
-  glow: string
+  glow: string;
   /** Headline, chip text and the CTA fill. */
-  ink: string
+  ink: string;
   /** Tritone shadow and highlight applied to every portrait. */
-  shadow: string
-  highlight: string
+  shadow: string;
+  highlight: string;
   /** Tritone midtone. Defaults to a paler mix of hot and highlight so prints lift off the field. */
-  mid?: string
-}
+  mid?: string;
+};
 
 export type TeamMember = {
-  name: string
-  role: string
+  name: string;
+  role: string;
   /** Short label on the chip ("Colour", "Sound"). Defaults to the role. */
-  craft?: string
+  craft?: string;
   /** One line shown when the chip unfolds. */
-  bio?: string
+  bio?: string;
   /** Portrait URL. A monogram plate stands in when missing or broken. */
-  photo?: string
+  photo?: string;
   /** object-position for the portrait, e.g. "50% 30%". */
-  focus?: string
-  href?: string
+  focus?: string;
+  href?: string;
   /** Link text in the unfolded card. Defaults to labels.memberLink. */
-  linkLabel?: string
+  linkLabel?: string;
   /** Brightens (>1) or darkens (<1) this portrait before the tritone, for very dark or bright photos. */
-  exposure?: number
-}
+  exposure?: number;
+};
 
 export type OpenRole = {
-  title: string
-  href: string
+  title: string;
+  href: string;
   /** Chip label. Defaults to "Hiring". */
-  craft?: string
+  craft?: string;
   /** One line under the title. */
-  note?: string
+  note?: string;
   /** Big word in the empty frame. Defaults to "You?". */
-  mark?: string
+  mark?: string;
   /** Link text in the unfolded card. Defaults to labels.roleLink. */
-  linkLabel?: string
-}
+  linkLabel?: string;
+};
 
 /** Every built-in string, for translation. */
 export type RosterLabels = {
-  pause: string
-  play: string
+  pause: string;
+  play: string;
   /** Accessible name of the portrait wall. */
-  team: string
+  team: string;
   /** Prefix read before an open role's title. */
-  openRole: string
+  openRole: string;
   /** Chip on an open-role frame without its own craft. */
-  hiring: string
-  roleLink: string
-  memberLink: string
-}
+  hiring: string;
+  roleLink: string;
+  memberLink: string;
+};
 
 export const DEFAULT_LABELS: RosterLabels = {
   pause: "Pause",
@@ -93,97 +93,143 @@ export const DEFAULT_LABELS: RosterLabels = {
   hiring: "Hiring",
   roleLink: "See the role",
   memberLink: "Say hello",
-}
+};
 
-export type RosterLink = { label: string; href: string }
+export type RosterLink = {label: string; href: string};
 
 export type DuotoneTeamRosterProps = {
-  members?: TeamMember[]
+  members?: TeamMember[];
   /** Empty frames placed among the portraits, each linking to a job. */
-  openRoles?: OpenRole[]
+  openRoles?: OpenRole[];
   /** Small display word above the headline. */
-  eyebrow?: string
+  eyebrow?: string;
   /** The headline. Use "\n" to break lines; each line is fitted to the column. */
-  title?: string
-  intro?: string
-  cta?: RosterLink | null
-  secondaryCta?: RosterLink | null
-  preset?: RosterPreset
+  title?: string;
+  intro?: string;
+  cta?: RosterLink | null;
+  secondaryCta?: RosterLink | null;
+  preset?: RosterPreset;
   /** Overrides any colour of the preset. */
-  palette?: RosterPaletteInput
+  palette?: RosterPaletteInput;
   /** Portrait columns on wide screens (2 to 4). Tablets get 2; phones a strip. */
-  columns?: number
+  columns?: number;
   /** Seconds a column takes to drift past one portrait. Lower is faster. */
-  driftSeconds?: number
+  driftSeconds?: number;
   /** false (or driftSeconds <= 0) gives a still, scannable wall that grows with the team, headline pinned beside it. */
-  drift?: boolean
+  drift?: boolean;
   /** Section height on tablet and desktop. A definite length, never a percentage. */
-  height?: string
+  height?: string;
   /** Display face for the headline, eyebrow and monograms. */
-  fontFamily?: string
+  fontFamily?: string;
   /** Horizontal stretch of the display face (1 = as drawn). */
-  stretch?: number
-  uppercase?: boolean
-  grain?: boolean
+  stretch?: number;
+  uppercase?: boolean;
+  grain?: boolean;
   /** Built-in strings (pause, play, team, openRole, hiring, roleLink, memberLink). */
-  labels?: RosterLabelsInput
-  className?: string
+  labels?: RosterLabelsInput;
+  className?: string;
   /** Called when a portrait is clicked or opened with the keyboard. */
-  onMemberSelect?: (member: TeamMember) => void
+  onMemberSelect?: (member: TeamMember) => void;
   /** A mouse click on a portrait follows its link (never a mailto:, which stays on the "Say hello" link). Default true. */
-  clickFollowsLink?: boolean
-}
+  clickFollowsLink?: boolean;
+};
 
 // #region roster-logic
 export const PRESETS = {
-  ember: { ground: "#170403", deep: "#4f0d06", hot: "#ee7a1c", glow: "#ffb54a", ink: "#fff0c8", shadow: "#260604", highlight: "#ffe2ad" },
-  cobalt: { ground: "#03061f", deep: "#0d1c6e", hot: "#2e57f5", glow: "#86a6ff", ink: "#eef1ff", shadow: "#050b33", highlight: "#d9e3ff" },
-  moss: { ground: "#061008", deep: "#163519", hot: "#5d8a35", glow: "#c3d66e", ink: "#f3f6dd", shadow: "#08170b", highlight: "#eef3c4" },
-  mono: { ground: "#090909", deep: "#262626", hot: "#8c8c8c", glow: "#e0e0e0", ink: "#fafafa", shadow: "#0d0d0d", highlight: "#f4f4f4" },
-}
+  ember: {
+    ground: "#170403",
+    deep: "#4f0d06",
+    hot: "#ee7a1c",
+    glow: "#ffb54a",
+    ink: "#fff0c8",
+    shadow: "#260604",
+    highlight: "#ffe2ad",
+  },
+  cobalt: {
+    ground: "#03061f",
+    deep: "#0d1c6e",
+    hot: "#2e57f5",
+    glow: "#86a6ff",
+    ink: "#eef1ff",
+    shadow: "#050b33",
+    highlight: "#d9e3ff",
+  },
+  moss: {
+    ground: "#061008",
+    deep: "#163519",
+    hot: "#5d8a35",
+    glow: "#c3d66e",
+    ink: "#f3f6dd",
+    shadow: "#08170b",
+    highlight: "#eef3c4",
+  },
+  mono: {
+    ground: "#090909",
+    deep: "#262626",
+    hot: "#8c8c8c",
+    glow: "#e0e0e0",
+    ink: "#fafafa",
+    shadow: "#0d0d0d",
+    highlight: "#f4f4f4",
+  },
+};
 
 export function resolvePalette(preset: string, overrides?: RosterPaletteInput): RosterPalette {
-  const table: Record<string, RosterPalette> = PRESETS
-  const base = table[preset] || PRESETS.ember
-  const out: RosterPalette = Object.assign({}, base)
+  const table: Record<string, RosterPalette> = PRESETS;
+  const base = table[preset] || PRESETS.ember;
+  const out: RosterPalette = Object.assign({}, base);
   if (overrides) {
     for (const k of Object.keys(base) as Array<keyof RosterPalette>) {
-      const val = overrides[k]
-      if (val) out[k] = val
+      const val = overrides[k];
+      if (val) out[k] = val;
     }
   }
-  return out
+  return out;
 }
 
 /** "#f80" or "#ff8800" to [r, g, b] in 0..1, for the SVG tritone tables. */
 export function hexToUnit(hex: string) {
-  let h = String(hex || "").trim().replace("#", "")
-  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]
-  if (!/^[0-9a-fA-F]{6}$/.test(h)) return [0, 0, 0]
-  return [0, 2, 4].map((i) => Math.round((parseInt(h.slice(i, i + 2), 16) / 255) * 1000) / 1000)
+  let h = String(hex || "")
+    .trim()
+    .replace("#", "");
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return [0, 0, 0];
+  return [0, 2, 4].map((i) => Math.round((parseInt(h.slice(i, i + 2), 16) / 255) * 1000) / 1000);
 }
 
 /** Mixes two hex colours, t = 0 gives a, t = 1 gives b. */
 export function mixHex(a: string, b: string, t: number) {
-  const x = hexToUnit(a)
-  const y = hexToUnit(b)
-  return "#" + [0, 1, 2].map((i) => Math.round((x[i] + (y[i] - x[i]) * t) * 255).toString(16).padStart(2, "0")).join("")
+  const x = hexToUnit(a);
+  const y = hexToUnit(b);
+  return (
+    "#" +
+    [0, 1, 2]
+      .map((i) =>
+        Math.round((x[i] + (y[i] - x[i]) * t) * 255)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  );
 }
 
 /** One feFuncR/G/B table per channel: shadow, midtone, highlight. */
 export function tritoneTables(shadow: string, mid: string, highlight: string) {
-  const s = hexToUnit(shadow)
-  const m = hexToUnit(mid)
-  const h = hexToUnit(highlight)
-  return [0, 1, 2].map((c) => s[c] + " " + m[c] + " " + h[c])
+  const s = hexToUnit(shadow);
+  const m = hexToUnit(mid);
+  const h = hexToUnit(highlight);
+  return [0, 1, 2].map((c) => s[c] + " " + m[c] + " " + h[c]);
 }
 
 export function initials(name: string) {
-  const parts = String(name || "").trim().split(/\s+/).filter(Boolean)
-  if (!parts.length) return "?"
-  const first = parts[0][0]
-  const last = parts.length > 1 ? parts[parts.length - 1][0] : ""
-  return (first + last).toUpperCase()
+  const parts = String(name || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!parts.length) return "?";
+  const first = parts[0][0];
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase();
 }
 
 /**
@@ -193,65 +239,68 @@ export function initials(name: string) {
  * hidden from assistive tech. Open roles are spread through the deck.
  */
 export function dealColumns(count: number, roleCount: number, columns: number, minPerColumn: number) {
-  const cols = Math.max(1, Math.floor(columns) || 1)
-  const deck: Array<{ kind: "member" | "role"; index: number }> = []
-  for (let i = 0; i < count; i++) deck.push({ kind: "member", index: i })
+  const cols = Math.max(1, Math.floor(columns) || 1);
+  const deck: Array<{kind: "member" | "role"; index: number}> = [];
+  for (let i = 0; i < count; i++) deck.push({kind: "member", index: i});
   for (let r = 0; r < roleCount; r++) {
-    const at = Math.min(deck.length, Math.round(((r + 1) * (count + roleCount)) / (roleCount + 1)) - 1 + r)
-    deck.splice(Math.max(0, at), 0, { kind: "role", index: r })
+    const at = Math.min(deck.length, Math.round(((r + 1) * (count + roleCount)) / (roleCount + 1)) - 1 + r);
+    deck.splice(Math.max(0, at), 0, {kind: "role", index: r});
   }
-  const out: Array<Array<{ kind: "member" | "role"; index: number; dup: boolean }>> = []
-  for (let c = 0; c < cols; c++) out.push([])
-  deck.forEach((d, i) => out[i % cols].push({ kind: d.kind, index: d.index, dup: false }))
-  if (!deck.length) return out
+  const out: Array<Array<{kind: "member" | "role"; index: number; dup: boolean}>> = [];
+  for (let c = 0; c < cols; c++) out.push([]);
+  deck.forEach((d, i) => out[i % cols].push({kind: d.kind, index: d.index, dup: false}));
+  if (!deck.length) return out;
   // Pad from the far end of the column furthest away, so a repeat never sits
   // level with the same face in the next column.
   for (let c = 0; c < cols; c++) {
-    let from = (c + Math.floor(cols / 2) + (cols % 2 ? 1 : 0)) % cols
-    if (cols === 1) from = 0
-    const pool = out[from].filter((e) => !e.dup).slice().reverse()
-    const rest = deck.map((d) => ({ kind: d.kind, index: d.index, dup: false })).reverse()
-    const candidates = pool.concat(rest)
-    let k = 0
-    let guard = 0
+    let from = (c + Math.floor(cols / 2) + (cols % 2 ? 1 : 0)) % cols;
+    if (cols === 1) from = 0;
+    const pool = out[from]
+      .filter((e) => !e.dup)
+      .slice()
+      .reverse();
+    const rest = deck.map((d) => ({kind: d.kind, index: d.index, dup: false})).reverse();
+    const candidates = pool.concat(rest);
+    let k = 0;
+    let guard = 0;
     while (out[c].length < minPerColumn && guard < candidates.length * 3) {
-      const d = candidates[k % candidates.length]
-      k++
-      guard++
-      const clash = out[c].some((e) => e.kind === d.kind && e.index === d.index)
-      if (clash && guard < candidates.length) continue
-      out[c].push({ kind: d.kind, index: d.index, dup: true })
+      const d = candidates[k % candidates.length];
+      k++;
+      guard++;
+      const clash = out[c].some((e) => e.kind === d.kind && e.index === d.index);
+      if (clash && guard < candidates.length) continue;
+      out[c].push({kind: d.kind, index: d.index, dup: true});
     }
   }
-  return out
+  return out;
 }
 
 /** Font size that makes the widest headline line fill `available` px. */
 export function fitTitleSize(available: number, widestAt100: number, stretch: number, min: number, max: number) {
-  if (!(available > 0) || !(widestAt100 > 0)) return min
-  const size = (available / (widestAt100 * (stretch > 0 ? stretch : 1))) * 100
-  return Math.max(min, Math.min(max, Math.floor(size * 10) / 10))
+  if (!(available > 0) || !(widestAt100 > 0)) return min;
+  const size = (available / (widestAt100 * (stretch > 0 ? stretch : 1))) * 100;
+  return Math.max(min, Math.min(max, Math.floor(size * 10) / 10));
 }
 
 /** Layout for a container width: a strip on phones, 2 columns on tablets. */
 export function layoutFor(width: number, columns: number) {
-  if (width > 0 && width < 700) return 0
-  const wanted = Math.max(2, Math.min(4, Math.round(columns) || 3))
-  if (width > 0 && width < 1000) return 2
-  return wanted
+  if (width > 0 && width < 700) return 0;
+  const wanted = Math.max(2, Math.min(4, Math.round(columns) || 3));
+  if (width > 0 && width < 1000) return 2;
+  return wanted;
 }
 
 export function splitLines(title: string) {
   return String(title || "")
     .split("\n")
     .map((l) => l.trim())
-    .filter(Boolean)
+    .filter(Boolean);
 }
 // #endregion roster-logic
 
-const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
+const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
-const DISPLAY_STACK = '"Arial Black", "Archivo Black", "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif'
+const DISPLAY_STACK = '"Arial Black", "Archivo Black", "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif';
 
 const css = `
 .dtr{position:relative;isolation:isolate;overflow:hidden;width:100%;container-type:inline-size;color:var(--dtr-ink);background:var(--dtr-ground);font-family:var(--font-chillax),ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;--dtr-ease:cubic-bezier(.23,1,.32,1);--dtr-gap:14px;--dtr-pad:clamp(20px,3.2cqw,48px)}
@@ -368,76 +417,76 @@ const css = `
 .dtr-title{transition-duration:1ms}
 .dtr-pause{display:none}
 }
-`
+`;
 
 type Slot =
-  | { key: string; kind: "member"; member: TeamMember; dup: boolean }
-  | { key: string; kind: "role"; role: OpenRole; dup: boolean }
+  | {key: string; kind: "member"; member: TeamMember; dup: boolean}
+  | {key: string; kind: "role"; role: OpenRole; dup: boolean};
 
 /** Nudges a drifting column (or the phone strip) so a focused card is fully visible. */
 function bringIntoView(card: HTMLElement) {
-  const frame = card.closest(".dtr-wall, .dtr-strip") as HTMLElement | null
-  const track = card.closest(".dtr-track, .dtr-strip-track") as HTMLElement | null
-  if (!frame || !track) return
-  const f = frame.getBoundingClientRect()
-  const r = card.getBoundingClientRect()
-  const vertical = track.classList.contains("dtr-track")
+  const frame = card.closest(".dtr-wall, .dtr-strip") as HTMLElement | null;
+  const track = card.closest(".dtr-track, .dtr-strip-track") as HTMLElement | null;
+  if (!frame || !track) return;
+  const f = frame.getBoundingClientRect();
+  const r = card.getBoundingClientRect();
+  const vertical = track.classList.contains("dtr-track");
   // Start from where the track is right now (it may still be easing back).
-  const now = getComputedStyle(track).translate
-  const parts = !now || now === "none" ? ["0", "0"] : now.split(" ")
-  let x = parseFloat(parts[0]) || 0
-  let y = parseFloat(parts[1] || "0") || 0
-  const m = 24
+  const now = getComputedStyle(track).translate;
+  const parts = !now || now === "none" ? ["0", "0"] : now.split(" ");
+  let x = parseFloat(parts[0]) || 0;
+  let y = parseFloat(parts[1] || "0") || 0;
+  const m = 24;
   if (vertical) {
-    if (r.top < f.top + m) y += f.top + m - r.top
-    else if (r.bottom > f.bottom - m) y -= r.bottom - (f.bottom - m)
+    if (r.top < f.top + m) y += f.top + m - r.top;
+    else if (r.bottom > f.bottom - m) y -= r.bottom - (f.bottom - m);
   } else {
-    if (r.left < f.left + m) x += f.left + m - r.left
-    else if (r.right > f.right - m) x -= r.right - (f.right - m)
+    if (r.left < f.left + m) x += f.left + m - r.left;
+    else if (r.right > f.right - m) x -= r.right - (f.right - m);
   }
-  track.style.translate = Math.round(x) + "px " + Math.round(y) + "px"
+  track.style.translate = Math.round(x) + "px " + Math.round(y) + "px";
 }
 
 /** Lets the track ease back into its loop once focus moves on. */
 function releaseNudge(card: HTMLElement) {
-  const track = card.closest(".dtr-track, .dtr-strip-track") as HTMLElement | null
-  if (track) track.style.translate = ""
+  const track = card.closest(".dtr-track, .dtr-strip-track") as HTMLElement | null;
+  if (track) track.style.translate = "";
 }
 
 function Portrait(props: {
-  slot: Slot
-  on: boolean
-  filterId: string
-  labels: RosterLabels
-  onEnter: (key: string) => void
-  onLeave: (key: string) => void
-  onToggle: (key: string) => void
-  onSelect?: (member: TeamMember) => void
-  follows: boolean
+  slot: Slot;
+  on: boolean;
+  filterId: string;
+  labels: RosterLabels;
+  onEnter: (key: string) => void;
+  onLeave: (key: string) => void;
+  onToggle: (key: string) => void;
+  onSelect?: (member: TeamMember) => void;
+  follows: boolean;
 }) {
-  const { slot, on, filterId, labels, onEnter, onLeave, onToggle, onSelect, follows } = props
-  const [failed, setFailed] = React.useState(false)
-  const pointer = React.useRef("mouse")
-  const panelId = "p" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
-  const hidden = slot.dup
-  const isRole = slot.kind === "role"
-  const member = slot.kind === "member" ? slot.member : null
-  const role = slot.kind === "role" ? slot.role : null
-  const craft = member ? member.craft || member.role : role ? role.craft || labels.hiring : ""
-  const label = member ? member.name + ", " + member.role : role ? labels.openRole + ": " + role.title : ""
-  const photo = member && member.photo && !failed ? member.photo : ""
-  const href = member ? member.href : role ? role.href : undefined
-  const linkLabel = member ? member.linkLabel || labels.memberLink : (role && role.linkLabel) || labels.roleLink
-  const exposure = member && member.exposure && member.exposure > 0 ? member.exposure : 1
-  const focus = (member && member.focus) || "50% 22%"
-  const followable = follows && Boolean(href) && !/^mailto:/i.test(String(href))
-  const clickable = Boolean((member && onSelect) || followable)
-  const isExternalHref = Boolean(href && href.startsWith("http"))
+  const {slot, on, filterId, labels, onEnter, onLeave, onToggle, onSelect, follows} = props;
+  const [failed, setFailed] = React.useState(false);
+  const pointer = React.useRef("mouse");
+  const panelId = "p" + React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const hidden = slot.dup;
+  const isRole = slot.kind === "role";
+  const member = slot.kind === "member" ? slot.member : null;
+  const role = slot.kind === "role" ? slot.role : null;
+  const craft = member ? member.craft || member.role : role ? role.craft || labels.hiring : "";
+  const label = member ? member.name + ", " + member.role : role ? labels.openRole + ": " + role.title : "";
+  const photo = member && member.photo && !failed ? member.photo : "";
+  const href = member ? member.href : role ? role.href : undefined;
+  const linkLabel = member ? member.linkLabel || labels.memberLink : (role && role.linkLabel) || labels.roleLink;
+  const exposure = member && member.exposure && member.exposure > 0 ? member.exposure : 1;
+  const focus = (member && member.focus) || "50% 22%";
+  const followable = follows && Boolean(href) && !/^mailto:/i.test(String(href));
+  const clickable = Boolean((member && onSelect) || followable);
+  const isExternalHref = Boolean(href && href.startsWith("http"));
 
   const follow = (card: HTMLElement) => {
-    const a = card.querySelector(".dtr-panel a") as HTMLAnchorElement | null
-    if (a) a.click()
-  }
+    const a = card.querySelector(".dtr-panel a") as HTMLAnchorElement | null;
+    if (a) a.click();
+  };
 
   return (
     <div
@@ -445,27 +494,26 @@ function Portrait(props: {
       data-on={on ? "" : undefined}
       data-click={clickable ? "" : undefined}
       aria-hidden={hidden ? true : undefined}
-      style={{ "--dtr-cw": Math.min(26, craft.length) * 0.74 + 2.2 + "em" } as React.CSSProperties}
+      style={{"--dtr-cw": Math.min(26, craft.length) * 0.74 + 2.2 + "em"} as React.CSSProperties}
       onPointerDown={(e) => {
-        pointer.current = e.pointerType
+        pointer.current = e.pointerType;
       }}
       onPointerEnter={(e) => {
-        if (e.pointerType !== "mouse") return
+        if (e.pointerType !== "mouse") return;
         // A card cut off by the frame slides fully into view (it stays under the pointer).
-        bringIntoView(e.currentTarget)
-        onEnter(slot.key)
+        bringIntoView(e.currentTarget);
+        onEnter(slot.key);
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType !== "mouse") return
-        onLeave(slot.key)
-        if (!e.currentTarget.contains(document.activeElement)) releaseNudge(e.currentTarget)
+        if (e.pointerType !== "mouse") return;
+        onLeave(slot.key);
+        if (!e.currentTarget.contains(document.activeElement)) releaseNudge(e.currentTarget);
       }}
       onBlur={(e) => {
-        if (e.currentTarget.contains(e.relatedTarget as Node | null)) return
-        onLeave(slot.key)
-        releaseNudge(e.currentTarget)
-      }}
-    >
+        if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+        onLeave(slot.key);
+        releaseNudge(e.currentTarget);
+      }}>
       <div className="dtr-photo">
         {photo ? (
           <>
@@ -493,7 +541,7 @@ function Portrait(props: {
               loading="lazy"
               decoding="async"
               draggable={false}
-              style={{ objectPosition: focus }}
+              style={{objectPosition: focus}}
             />
           </>
         ) : (
@@ -515,33 +563,33 @@ function Portrait(props: {
         aria-controls={panelId}
         onFocus={(e) => {
           // Pointer focus is handled by hover and tap; keyboard focus unfolds here.
-          if (!e.currentTarget.matches(":focus-visible")) return
-          onEnter(slot.key)
-          bringIntoView(e.currentTarget.parentElement as HTMLElement)
+          if (!e.currentTarget.matches(":focus-visible")) return;
+          onEnter(slot.key);
+          bringIntoView(e.currentTarget.parentElement as HTMLElement);
         }}
         onClick={(e) => {
-          const card = e.currentTarget.parentElement as HTMLElement
-          if (member && onSelect) onSelect(member)
+          const card = e.currentTarget.parentElement as HTMLElement;
+          if (member && onSelect) onSelect(member);
           if (e.detail === 0) {
             // Keyboard: Enter opens the card, a second Enter moves to its link.
             if (!on) {
-              onEnter(slot.key)
-              bringIntoView(card)
+              onEnter(slot.key);
+              bringIntoView(card);
             } else {
-              const a = card.querySelector(".dtr-panel a") as HTMLElement | null
-              if (a) a.focus()
+              const a = card.querySelector(".dtr-panel a") as HTMLElement | null;
+              if (a) a.focus();
             }
-            return
+            return;
           }
           if (pointer.current === "mouse") {
-            if (followable) follow(card)
-            return
+            if (followable) follow(card);
+            return;
           }
-          if (!on) bringIntoView(card)
-          onToggle(slot.key)
+          if (!on) bringIntoView(card);
+          onToggle(slot.key);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Escape") onLeave(slot.key)
+          if (e.key === "Escape") onLeave(slot.key);
         }}
       />
       <div
@@ -549,28 +597,28 @@ function Portrait(props: {
         id={panelId}
         aria-hidden={on ? undefined : true}
         onKeyDown={(e) => {
-          if (e.key !== "Escape") return
-          const btn = e.currentTarget.parentElement?.querySelector(".dtr-hit") as HTMLElement | null
-          if (btn) btn.focus()
-          onLeave(slot.key)
-        }}
-      >
+          if (e.key !== "Escape") return;
+          const btn = e.currentTarget.parentElement?.querySelector(".dtr-hit") as HTMLElement | null;
+          if (btn) btn.focus();
+          onLeave(slot.key);
+        }}>
         <p className="dtr-name">{member ? member.name : role ? role.title : ""}</p>
-        {member || (role && role.note) ? <p className="dtr-roleline">{member ? member.role : role ? role.note : ""}</p> : null}
+        {member || (role && role.note) ? (
+          <p className="dtr-roleline">{member ? member.role : role ? role.note : ""}</p>
+        ) : null}
         {member && member.bio ? <p className="dtr-bio">{member.bio}</p> : null}
         {href ? (
           <a
             href={href}
             tabIndex={hidden || !on ? -1 : 0}
             target={isExternalHref ? "_blank" : undefined}
-            rel={isExternalHref ? "noopener noreferrer" : undefined}
-          >
+            rel={isExternalHref ? "noopener noreferrer" : undefined}>
             {linkLabel} <span aria-hidden="true">↗</span>
           </a>
         ) : null}
       </div>
     </div>
-  )
+  );
 }
 
 export default function DuotoneTeamRoster({
@@ -579,7 +627,7 @@ export default function DuotoneTeamRoster({
   eyebrow = "Meet",
   title = "The\ncrew",
   intro = "Ten editors, colourists and sound people finishing features, series and ads in a converted print works in Leeds.",
-  cta = { label: "Start a project", href: "#contact" },
+  cta = {label: "Start a project", href: "#contact"},
   secondaryCta = null,
   preset = "ember",
   palette,
@@ -596,108 +644,108 @@ export default function DuotoneTeamRoster({
   onMemberSelect,
   clickFollowsLink = true,
 }: DuotoneTeamRosterProps) {
-  const pal = resolvePalette(preset, palette)
-  const text: RosterLabels = { ...DEFAULT_LABELS, ...(labels || {}) }
-  const rawId = React.useId()
-  const uid = "dtr" + rawId.replace(/[^a-zA-Z0-9]/g, "")
-  const filterId = uid + "-tone"
-  const titleId = uid + "-title"
-  const rootRef = React.useRef(null as HTMLElement | null)
-  const copyRef = React.useRef(null as HTMLDivElement | null)
-  const titleRef = React.useRef(null as HTMLHeadingElement | null)
-  const [cols, setCols] = React.useState(layoutFor(0, columns))
-  const [titleSize, setTitleSize] = React.useState(0)
-  const [active, setActive] = React.useState(null as string | null)
-  const [paused, setPaused] = React.useState(false)
-  const [outOfView, setOutOfView] = React.useState(false)
-  const [tabHidden, setTabHidden] = React.useState(false)
-  const offscreen = outOfView || tabHidden
+  const pal = resolvePalette(preset, palette);
+  const text: RosterLabels = {...DEFAULT_LABELS, ...(labels || {})};
+  const rawId = React.useId();
+  const uid = "dtr" + rawId.replace(/[^a-zA-Z0-9]/g, "");
+  const filterId = uid + "-tone";
+  const titleId = uid + "-title";
+  const rootRef = React.useRef(null as HTMLElement | null);
+  const copyRef = React.useRef(null as HTMLDivElement | null);
+  const titleRef = React.useRef(null as HTMLHeadingElement | null);
+  const [cols, setCols] = React.useState(layoutFor(0, columns));
+  const [titleSize, setTitleSize] = React.useState(0);
+  const [active, setActive] = React.useState(null as string | null);
+  const [paused, setPaused] = React.useState(false);
+  const [outOfView, setOutOfView] = React.useState(false);
+  const [tabHidden, setTabHidden] = React.useState(false);
+  const offscreen = outOfView || tabHidden;
 
-  const lines = splitLines(title)
+  const lines = splitLines(title);
   // The shadow end is lifted toward the field so dark skin and dark clothes keep their detail.
-  const mid = (palette && palette.mid) || mixHex(pal.hot, pal.highlight, 0.35)
-  const tables = tritoneTables(mixHex(pal.shadow, pal.deep, 0.4), mid, mixHex(pal.highlight, pal.ink, 0.5))
-  const still = !drift || !(driftSeconds > 0)
-  const copies = still ? [0] : [0, 1]
-  const [minPer, setMinPer] = React.useState(4)
+  const mid = (palette && palette.mid) || mixHex(pal.hot, pal.highlight, 0.35);
+  const tables = tritoneTables(mixHex(pal.shadow, pal.deep, 0.4), mid, mixHex(pal.highlight, pal.ink, 0.5));
+  const still = !drift || !(driftSeconds > 0);
+  const copies = still ? [0] : [0, 1];
+  const [minPer, setMinPer] = React.useState(4);
   const plan = React.useMemo(
     () => dealColumns(members.length, openRoles.length, cols || 1, cols && !still ? minPer : 0),
     [members.length, openRoles.length, cols, minPer, still],
-  )
+  );
 
-  const slotFor = (e: { kind: string; index: number; dup: boolean }, prefix: string): Slot =>
+  const slotFor = (e: {kind: string; index: number; dup: boolean}, prefix: string): Slot =>
     e.kind === "role"
-      ? { key: prefix, kind: "role", role: openRoles[e.index], dup: e.dup }
-      : { key: prefix, kind: "member", member: members[e.index], dup: e.dup }
+      ? {key: prefix, kind: "role", role: openRoles[e.index], dup: e.dup}
+      : {key: prefix, kind: "member", member: members[e.index], dup: e.dup};
 
   // Measure the container: choose the layout and fit the headline to its column.
   useIsoLayoutEffect(() => {
-    const root = rootRef.current
-    const copy = copyRef.current
-    const head = titleRef.current
-    if (!root || !copy || !head) return
+    const root = rootRef.current;
+    const copy = copyRef.current;
+    const head = titleRef.current;
+    if (!root || !copy || !head) return;
     const fit = () => {
-      const w = root.getBoundingClientRect().width
-      const next = layoutFor(w, columns)
-      setCols((c) => (c === next ? c : next))
-      const spans = head.querySelectorAll(".dtr-line > span")
-      let widest = 0
-      const cur = parseFloat(getComputedStyle(head).fontSize) || 100
+      const w = root.getBoundingClientRect().width;
+      const next = layoutFor(w, columns);
+      setCols((c) => (c === next ? c : next));
+      const spans = head.querySelectorAll(".dtr-line > span");
+      let widest = 0;
+      const cur = parseFloat(getComputedStyle(head).fontSize) || 100;
       spans.forEach((s) => {
-        widest = Math.max(widest, (s as HTMLElement).offsetWidth)
-      })
-      const widestAt100 = (widest / cur) * 100
-      const cs = getComputedStyle(copy)
-      const avail = copy.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-      const h = root.getBoundingClientRect().height
-      const strip = next === 0
+        widest = Math.max(widest, (s as HTMLElement).offsetWidth);
+      });
+      const widestAt100 = (widest / cur) * 100;
+      const cs = getComputedStyle(copy);
+      const avail = copy.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = root.getBoundingClientRect().height;
+      const strip = next === 0;
       // Enough portraits per column that one loop is taller than the wall.
       if (next > 0) {
-        const wallW = root.getBoundingClientRect().width * (next === 2 ? 0.5 : 0.58)
-        const cardH = ((wallW - 14 * (next + 1)) / next) * (4 / 3) + 14
-        const need = Math.max(3, Math.ceil(h / Math.max(80, cardH)))
-        setMinPer((m) => (m === need ? m : need))
+        const wallW = root.getBoundingClientRect().width * (next === 2 ? 0.5 : 0.58);
+        const cardH = ((wallW - 14 * (next + 1)) / next) * (4 / 3) + 14;
+        const need = Math.max(3, Math.ceil(h / Math.max(80, cardH)));
+        setMinPer((m) => (m === need ? m : need));
       }
-      const maxByHeight = strip ? 200 : Math.max(56, (h * 0.52) / Math.max(1, lines.length + 0.45))
+      const maxByHeight = strip ? 200 : Math.max(56, (h * 0.52) / Math.max(1, lines.length + 0.45));
       // On the wall layout the widest line runs on into the first column of portraits, like a poster.
-      const overhang = strip ? 1 : 1.18
-      setTitleSize(fitTitleSize(avail * overhang, widestAt100, stretch, 40, Math.min(280, maxByHeight)))
-    }
-    fit()
-    const ro = new ResizeObserver(fit)
-    ro.observe(root)
-    return () => ro.disconnect()
-  }, [columns, stretch, title, fontFamily, uppercase, lines.length])
+      const overhang = strip ? 1 : 1.18;
+      setTitleSize(fitTitleSize(avail * overhang, widestAt100, stretch, 40, Math.min(280, maxByHeight)));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, [columns, stretch, title, fontFamily, uppercase, lines.length]);
 
   // Stop drifting while nobody can see it.
   React.useEffect(() => {
-    const root = rootRef.current
-    if (!root || typeof IntersectionObserver === "undefined") return
-    const io = new IntersectionObserver(([entry]) => setOutOfView(!entry.isIntersecting), { threshold: 0 })
-    io.observe(root)
-    const vis = () => setTabHidden(document.hidden)
-    document.addEventListener("visibilitychange", vis)
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setOutOfView(!entry.isIntersecting), {threshold: 0});
+    io.observe(root);
+    const vis = () => setTabHidden(document.hidden);
+    document.addEventListener("visibilitychange", vis);
     return () => {
-      io.disconnect()
-      document.removeEventListener("visibilitychange", vis)
-    }
-  }, [])
+      io.disconnect();
+      document.removeEventListener("visibilitychange", vis);
+    };
+  }, []);
 
-  const onEnter = React.useCallback((key: string) => setActive(key), [setActive])
-  const onLeave = React.useCallback((key: string) => setActive((a) => (a === key ? null : a)), [setActive])
-  const onToggle = React.useCallback((key: string) => setActive((a) => (a === key ? null : key)), [setActive])
+  const onEnter = React.useCallback((key: string) => setActive(key), [setActive]);
+  const onLeave = React.useCallback((key: string) => setActive((a) => (a === key ? null : a)), [setActive]);
+  const onToggle = React.useCallback((key: string) => setActive((a) => (a === key ? null : key)), [setActive]);
 
   // Tap outside an unfolded card folds it again.
   React.useEffect(() => {
-    if (!active) return
+    if (!active) return;
     const down = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") return
-      const t = e.target as HTMLElement | null
-      if (!t || !t.closest || !t.closest(".dtr-card")) setActive(null)
-    }
-    document.addEventListener("pointerdown", down)
-    return () => document.removeEventListener("pointerdown", down)
-  }, [active])
+      if (e.pointerType === "mouse") return;
+      const t = e.target as HTMLElement | null;
+      if (!t || !t.closest || !t.closest(".dtr-card")) setActive(null);
+    };
+    document.addEventListener("pointerdown", down);
+    return () => document.removeEventListener("pointerdown", down);
+  }, [active]);
 
   const rootStyle = {
     "--dtr-ground": pal.ground,
@@ -714,22 +762,17 @@ export default function DuotoneTeamRoster({
     "--dtr-h": height,
     height: cols === 0 || still ? "auto" : height,
     minHeight: cols === 0 ? undefined : still ? height : "600px",
-  } as React.CSSProperties & Record<string, string | number | undefined>
+  } as React.CSSProperties & Record<string, string | number | undefined>;
 
   const pauseButton = (
-    <button
-      type="button"
-      className="dtr-pause"
-      aria-pressed={paused}
-      onClick={() => setPaused((p) => !p)}
-    >
+    <button type="button" className="dtr-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
       <i aria-hidden="true" />
       {paused ? text.play : text.pause}
     </button>
-  )
+  );
 
-  const phases = [0, 0.38, 0.71, 0.18]
-  const isCtaExternal = Boolean(cta && cta.href.startsWith("http"))
+  const phases = [0, 0.38, 0.71, 0.18];
+  const isCtaExternal = Boolean(cta && cta.href.startsWith("http"));
 
   return (
     <section
@@ -743,12 +786,14 @@ export default function DuotoneTeamRoster({
       data-active-col={active && cols !== 0 ? active.split("-")[0] : undefined}
       data-paused={paused ? "" : undefined}
       data-static={still ? "" : undefined}
-      data-offscreen={offscreen ? "" : undefined}
-    >
+      data-offscreen={offscreen ? "" : undefined}>
       <style>{css}</style>
       <svg className="dtr-defs" aria-hidden="true" focusable="false">
         <filter id={filterId} colorInterpolationFilters="sRGB">
-          <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+          <feColorMatrix
+            type="matrix"
+            values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"
+          />
           <feComponentTransfer>
             <feFuncR type="table" tableValues="0 0.13 0.5 0.9 1" />
             <feFuncG type="table" tableValues="0 0.13 0.5 0.9 1" />
@@ -770,7 +815,7 @@ export default function DuotoneTeamRoster({
           <h2 className="dtr-title" id={titleId} ref={titleRef}>
             {eyebrow ? <span className="dtr-eyebrow">{eyebrow} </span> : null}
             {lines.map((l, i) => (
-              <span className="dtr-line" key={i} style={{ "--i": i } as React.CSSProperties}>
+              <span className="dtr-line" key={i} style={{"--i": i} as React.CSSProperties}>
                 <span>
                   <span>{l}</span>
                 </span>
@@ -786,8 +831,7 @@ export default function DuotoneTeamRoster({
                   className="dtr-cta"
                   href={cta.href}
                   target={isCtaExternal ? "_blank" : undefined}
-                  rel={isCtaExternal ? "noopener noreferrer" : undefined}
-                >
+                  rel={isCtaExternal ? "noopener noreferrer" : undefined}>
                   <span className="dtr-cta-label">
                     <span>{cta.label}</span>
                     <span aria-hidden="true">{cta.label}</span>
@@ -812,7 +856,7 @@ export default function DuotoneTeamRoster({
             <div className="dtr-strip-track">
               {copies.map((copy) =>
                 plan[0].map((e, i) => {
-                  const slot = slotFor({ ...e, dup: e.dup || copy === 1 }, "s" + copy + "-" + i)
+                  const slot = slotFor({...e, dup: e.dup || copy === 1}, "s" + copy + "-" + i);
                   return (
                     <Portrait
                       key={slot.key}
@@ -826,7 +870,7 @@ export default function DuotoneTeamRoster({
                       onSelect={onMemberSelect}
                       follows={clickFollowsLink}
                     />
-                  )
+                  );
                 }),
               )}
             </div>
@@ -834,24 +878,25 @@ export default function DuotoneTeamRoster({
         ) : (
           <div className="dtr-wall" role="group" aria-label={text.team}>
             {plan.map((col, c) => {
-              const dur = Math.max(6, col.length * Math.max(1, driftSeconds))
-              const phase = phases[c % phases.length]
+              const dur = Math.max(6, col.length * Math.max(1, driftSeconds));
+              const phase = phases[c % phases.length];
               return (
                 <div
                   className="dtr-col"
                   key={c}
                   data-dir={c % 2 ? "down" : "up"}
-                  style={{
-                    "--ci": c,
-                    "--dtr-dur": dur + "s",
-                    "--dtr-phase": -(dur * phase) + "s",
-                    "--dtr-rest": c % 2 ? 1 - phase : phase,
-                  } as React.CSSProperties}
-                >
+                  style={
+                    {
+                      "--ci": c,
+                      "--dtr-dur": dur + "s",
+                      "--dtr-phase": -(dur * phase) + "s",
+                      "--dtr-rest": c % 2 ? 1 - phase : phase,
+                    } as React.CSSProperties
+                  }>
                   <div className="dtr-track">
                     {copies.map((copy) =>
                       col.map((e, i) => {
-                        const slot = slotFor({ ...e, dup: e.dup || copy === 1 }, c + "-" + copy + "-" + i)
+                        const slot = slotFor({...e, dup: e.dup || copy === 1}, c + "-" + copy + "-" + i);
                         return (
                           <div key={slot.key}>
                             <Portrait
@@ -866,20 +911,20 @@ export default function DuotoneTeamRoster({
                               follows={clickFollowsLink}
                             />
                           </div>
-                        )
+                        );
                       }),
                     )}
                   </div>
                 </div>
-              )
+              );
             })}
           </div>
         )}
       </div>
     </section>
-  )
+  );
 }
 
 // Declared after the JSX: the 21st CLI tokenizer hangs on generics before it.
-export type RosterPaletteInput = Partial<RosterPalette>
-export type RosterLabelsInput = Partial<RosterLabels>
+export type RosterPaletteInput = Partial<RosterPalette>;
+export type RosterLabelsInput = Partial<RosterLabels>;

@@ -1,14 +1,16 @@
-"use client"
+"use client";
 
-import type { ReactNode } from "react"
-import { motion, useReducedMotion } from "framer-motion"
+import type {ReactNode} from "react";
+import {motion, useReducedMotion} from "framer-motion";
 
-export function LampContainer({ children }: { children: ReactNode }) {
-  const prefersReducedMotion = useReducedMotion()
+export function LampContainer({children}: {children: ReactNode}) {
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <div className="relative flex min-h-[340px] items-end justify-center overflow-hidden bg-[#101319] px-4 pb-12 pt-32 md:min-h-[400px] md:pb-16">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[280px] overflow-hidden md:h-[330px]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[280px] overflow-hidden md:h-[330px]">
         <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1200 360" preserveAspectRatio="none">
           <defs>
             <radialGradient id="bms-lamp-cone" cx="50%" cy="0%" r="83%" gradientTransform="scale(1 1.8)">
@@ -27,14 +29,13 @@ export function LampContainer({ children }: { children: ReactNode }) {
         </svg>
       </div>
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.7, ease: "easeOut" }}
-        className="relative z-10 mx-auto w-full max-w-3xl text-center"
-      >
+        initial={prefersReducedMotion ? false : {opacity: 0, y: 24}}
+        whileInView={{opacity: 1, y: 0}}
+        viewport={{once: true, amount: 0.5}}
+        transition={prefersReducedMotion ? {duration: 0} : {duration: 0.7, ease: "easeOut"}}
+        className="relative z-10 mx-auto w-full max-w-3xl text-center">
         {children}
       </motion.div>
     </div>
-  )
+  );
 }

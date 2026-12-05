@@ -20,33 +20,33 @@
 /* ─── BMS Design Tokens ─────────────────────────────────── */
 :root {
   /* Paleta */
-  --color-bms-red:       #FD0002;
+  --color-bms-red: #FD0002;
   --color-bms-red-hover: #B30715;
-  --color-bms-dark-red:  #4C0B14;
-  --color-bms-bg:        #101319;
-  --color-bms-surface:   #1E242D;
-  --color-bms-border:    #474F61;
-  --color-bms-muted:     #7A8CA9;
+  --color-bms-dark-red: #4C0B14;
+  --color-bms-bg: #101319;
+  --color-bms-surface: #1E242D;
+  --color-bms-border: #474F61;
+  --color-bms-muted: #7A8CA9;
 
   /* Tipografia */
-  --font-body:    "Chillax", system-ui, sans-serif;
+  --font-body: "Chillax", system-ui, sans-serif;
   --font-heading: "Familjen Grotesk", system-ui, sans-serif;
-  --font-accent:  "Bespoke Stencil", serif;
+  --font-accent: "Bespoke Stencil", serif;
 }
 
 /* ─── Tailwind theme extension ───────────────────────────── */
 @theme {
-  --color-bms-red:       #FD0002;
+  --color-bms-red: #FD0002;
   --color-bms-red-hover: #B30715;
-  --color-bms-dark-red:  #4C0B14;
-  --color-bms-bg:        #101319;
-  --color-bms-surface:   #1E242D;
-  --color-bms-border:    #474F61;
-  --color-bms-muted:     #7A8CA9;
+  --color-bms-dark-red: #4C0B14;
+  --color-bms-bg: #101319;
+  --color-bms-surface: #1E242D;
+  --color-bms-border: #474F61;
+  --color-bms-muted: #7A8CA9;
 
-  --font-body:    "Chillax", system-ui, sans-serif;
+  --font-body: "Chillax", system-ui, sans-serif;
   --font-heading: "Familjen Grotesk", system-ui, sans-serif;
-  --font-accent:  "Bespoke Stencil", serif;
+  --font-accent: "Bespoke Stencil", serif;
 }
 
 /* ─── Base rules ─────────────────────────────────────────── */
@@ -85,11 +85,17 @@ h2 {
   font-family: var(--font-accent);
 }
 
+.chanfro {
+  border-radius: 5px;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
 /* ─── Marquee keyframe ───────────────────────────────────── */
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }

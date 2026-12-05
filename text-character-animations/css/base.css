@@ -336,7 +336,7 @@ body #cdawrap {
 	display: inline-grid;
 }
 
-.hero__ending > span {
+.hero__ending>span {
 	grid-area: 1 / 1;
 	display: inline-flex;
 	align-items: baseline;
@@ -453,10 +453,12 @@ body #cdawrap {
 		--margin: 30px;
 		--gutter: 30px;
 	}
+
 	.frame,
 	.variation {
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 	}
+
 	/* title, links and tags down the left, the variations in the centre, the ad on the right */
 	.frame {
 		grid-template-areas:
@@ -465,10 +467,12 @@ body #cdawrap {
 			'tags tags tags demos demos demos demos demos demos . . .';
 		align-items: start;
 	}
+
 	.frame__demos {
 		justify-self: center;
 		justify-content: center;
 	}
+
 	body #cdawrap {
 		top: 0;
 		right: 0;
@@ -476,28 +480,35 @@ body #cdawrap {
 		max-width: calc(25% - var(--gutter));
 		text-align: right;
 	}
+
 	.variation__head {
 		grid-column: 1 / -1;
 		grid-template-columns: subgrid;
 		grid-template-areas: none;
 	}
+
 	.variation__num {
 		grid-column: 1;
 	}
+
 	.variation__title {
 		grid-column: 2 / 5;
 	}
+
 	.variation__credit {
 		grid-column: 5 / 10;
 	}
+
 	.variation__replay {
 		grid-column: 12;
 	}
+
 	/* the small text and the big one start together, under the title */
 	.variation__text {
 		grid-column: 2 / 12;
 		font-size: 1.3333rem;
 	}
+
 	.variation__text.variation__text--big {
 		grid-column: 2 / -1;
 	}

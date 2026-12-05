@@ -1,8 +1,0 @@
-{
-	"mcpServers": {
-		"my-mcp-server-b01962b5": {
-			"url": "https://mcp.spline.design/mcp",
-			"type": "http"
-		}
-	}
-}

@@ -1,21 +1,21 @@
-"use client"
+"use client";
 
-import { MotionConfig, motion } from "framer-motion"
-import { WHATSAPP_URL } from "@/lib/constants"
-import ScrambleLinkButton from "@/components/ui/scramble-link-button"
+import {MotionConfig, motion} from "framer-motion";
+import {WHATSAPP_URL} from "@/lib/constants";
+import ScrambleLinkButton from "@/components/ui/scramble-link-button";
 import {
   HoverSlider,
   HoverSliderImage,
   HoverSliderImageWrap,
   TextStaggerHover,
   useHoverSliderContext,
-} from "@/components/ui/hover-slider"
+} from "@/components/ui/hover-slider";
 
 interface ServiceSlide {
-  id: string
-  title: string
-  description: string
-  imageUrl: string
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
 }
 
 const SLIDES: ServiceSlide[] = [
@@ -51,15 +51,15 @@ const SLIDES: ServiceSlide[] = [
     imageUrl:
       "https://cdn.21st.dev/assets/mirror/48/4875e9daf51a4045c9f1e1f3e58885d32b7f28e04a5c1471c86c135f0b1c8cd2.jpg",
   },
-]
+];
 
-function ServiceTitlesList({ slides }: { slides: ServiceSlide[] }) {
-  const { activeSlide, changeSlide } = useHoverSliderContext()
+function ServiceTitlesList({slides}: {slides: ServiceSlide[]}) {
+  const {activeSlide, changeSlide} = useHoverSliderContext();
 
   return (
     <div className="order-2 flex flex-col space-y-5 md:order-1 md:space-y-6">
       {slides.map((slide, index) => {
-        const isActive = activeSlide === index
+        const isActive = activeSlide === index;
 
         return (
           <div key={slide.id} className="flex flex-col items-start">
@@ -69,8 +69,7 @@ function ServiceTitlesList({ slides }: { slides: ServiceSlide[] }) {
               onFocus={() => changeSlide(index)}
               onMouseEnter={() => changeSlide(index)}
               aria-pressed={isActive}
-              className="min-h-[44px] w-full cursor-pointer rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FD0002]"
-            >
+              className="min-h-[44px] w-full cursor-pointer rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FD0002]">
               <TextStaggerHover
                 index={index}
                 text={slide.title}
@@ -88,48 +87,41 @@ function ServiceTitlesList({ slides }: { slides: ServiceSlide[] }) {
                   className="mt-2 text-sm leading-relaxed text-[#7A8CA9] md:hidden"
                   style={{
                     fontFamily: "var(--font-chillax), var(--font-body)",
-                  }}
-                >
+                  }}>
                   {slide.description}
                 </p>
 
                 {/* Tablet/Desktop: fade-in suave de 0.3s */}
                 <motion.p
                   key={`${slide.id}-desc`}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  initial={{opacity: 0, y: 6}}
+                  animate={{opacity: 1, y: 0}}
+                  transition={{duration: 0.3, ease: "easeOut"}}
                   className="mt-2 hidden text-sm leading-relaxed text-[#7A8CA9] md:block"
                   style={{
                     fontFamily: "var(--font-chillax), var(--font-body)",
-                  }}
-                >
+                  }}>
                   {slide.description}
                 </motion.p>
               </>
             )}
           </div>
-        )
+        );
       })}
     </div>
-  )
+  );
 }
 
 export default function ServicesSection() {
   return (
-    <section
-      id="servicos"
-      aria-labelledby="servicos-heading"
-      className="scroll-mt-24 bg-[#1E242D] py-24 md:py-32"
-    >
+    <section id="servicos" aria-labelledby="servicos-heading" className="scroll-mt-24 bg-[#1E242D] py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ── Cabeçalho ── */}
         <div className="mb-12 text-center md:mb-16">
           <div className="mb-4 inline-flex">
             <span
               className="rounded-full border border-[#474F61]/50 bg-[#101319] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#7A8CA9]"
-              style={{ fontFamily: "var(--font-chillax), var(--font-body)" }}
-            >
+              style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
               SERVIÇOS
             </span>
           </div>
@@ -137,15 +129,11 @@ export default function ServicesSection() {
           <h2
             id="servicos-heading"
             className="text-3xl font-bold text-white md:text-5xl"
-            style={{ fontFamily: "var(--font-familjen), var(--font-heading)" }}
-          >
+            style={{fontFamily: "var(--font-familjen), var(--font-heading)"}}>
             O que a BMS faz
           </h2>
 
-          <p
-            className="mt-4 text-base text-[#474F61]"
-            style={{ fontFamily: "var(--font-chillax), var(--font-body)" }}
-          >
+          <p className="mt-4 text-base text-[#474F61]" style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
             Escolha por onde começar. Eu cuido do resto.
           </p>
         </div>
@@ -155,8 +143,7 @@ export default function ServicesSection() {
           <HoverSlider className="w-full">
             <h3
               className="mb-6 text-xs font-medium tracking-wide text-[#7A8CA9]"
-              style={{ fontFamily: "var(--font-chillax), var(--font-body)" }}
-            >
+              style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
               / serviços
             </h3>
 
@@ -185,10 +172,7 @@ export default function ServicesSection() {
 
         {/* ── CTA ── */}
         <div className="mt-14 flex flex-col items-center gap-4 text-center">
-          <p
-            className="text-sm text-[#474F61]"
-            style={{ fontFamily: "var(--font-chillax), var(--font-body)" }}
-          >
+          <p className="text-sm text-[#474F61]" style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
             Qual desses faz sentido para o seu negócio?
           </p>
 
@@ -208,5 +192,5 @@ export default function ServicesSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

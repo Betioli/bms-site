@@ -44,11 +44,11 @@ class Line {
     // relative to the line; measured when the line plays
     stops = [];
     // tweened past the last character, so the last letters finish brightening
-    progress = {head: 0};
+    progress = { head: 0 };
     // how many letters the cursor has passed
     head = 0;
     // the guesses, and when they were last picked
-    glyphs = Array.from({length: settings.guesses}, getRandomGlyph);
+    glyphs = Array.from({ length: settings.guesses }, getRandomGlyph);
     lastShuffle = 0;
 
     constructor(el) {
@@ -77,8 +77,8 @@ class Line {
         const lineRect = this.DOM.el.getBoundingClientRect();
         const rects = this.DOM.chars.map(char => char.getBoundingClientRect());
         const last = rects[rects.length - 1];
-        this.stops = rects.map(rect => ({x: rect.left - lineRect.left, y: rect.top - lineRect.top}));
-        this.stops.push({x: last.right - lineRect.left, y: last.top - lineRect.top});
+        this.stops = rects.map(rect => ({ x: rect.left - lineRect.left, y: rect.top - lineRect.top }));
+        this.stops.push({ x: last.right - lineRect.left, y: last.top - lineRect.top });
     }
 
     // Shows the letters, the guesses and the cursor for the current progress
@@ -111,8 +111,8 @@ class Line {
     // Puts the guesses and the cursor where the next letter goes
     placeTyper() {
         const next = Math.min(this.head, this.DOM.chars.length);
-        const {x, y} = this.stops[next] ?? {x: 0, y: 0};
-        gsap.set(this.DOM.typer, {x, y});
+        const { x, y } = this.stops[next] ?? { x: 0, y: 0 };
+        gsap.set(this.DOM.typer, { x, y });
     }
 
     // Every letter at full brightness, no guesses
@@ -129,8 +129,8 @@ class Line {
         this.DOM.guesses.textContent = '';
         this.progress.head = 0;
         this.head = 0;
-        gsap.set(this.DOM.typer, {autoAlpha: 0});
-        gsap.set(this.DOM.cursor, {opacity: 1});
+        gsap.set(this.DOM.typer, { autoAlpha: 0 });
+        gsap.set(this.DOM.cursor, { opacity: 1 });
         this.placeTyper();
     }
 }
@@ -169,7 +169,7 @@ export class CursorScramble {
             const start = index * settings.stagger;
             const end = start + total * settings.letter;
 
-            this.timeline.set(line.DOM.typer, {autoAlpha: 1}, start).to(
+            this.timeline.set(line.DOM.typer, { autoAlpha: 1 }, start).to(
                 line.progress,
                 {
                     head: total + settings.fade,
@@ -184,10 +184,10 @@ export class CursorScramble {
             // The cursor blinks out at the end of its line
             for (let i = 0; i < settings.blinks; i++) {
                 this.timeline
-                    .set(line.DOM.cursor, {opacity: 0}, end + settings.blink * (2 * i + 1))
-                    .set(line.DOM.cursor, {opacity: 1}, end + settings.blink * (2 * i + 2));
+                    .set(line.DOM.cursor, { opacity: 0 }, end + settings.blink * (2 * i + 1))
+                    .set(line.DOM.cursor, { opacity: 1 }, end + settings.blink * (2 * i + 2));
             }
-            this.timeline.set(line.DOM.typer, {autoAlpha: 0}, end + settings.blink * (2 * settings.blinks + 1));
+            this.timeline.set(line.DOM.typer, { autoAlpha: 0 }, end + settings.blink * (2 * settings.blinks + 1));
         });
     }
 
@@ -201,7 +201,7 @@ export class CursorScramble {
         this.timeline?.kill();
         this.lines.forEach(line => {
             line.finish();
-            gsap.set(line.DOM.typer, {autoAlpha: 0});
+            gsap.set(line.DOM.typer, { autoAlpha: 0 });
         });
     }
 }

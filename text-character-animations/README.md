@@ -57,7 +57,7 @@ Example:
 ```
 
 ```js
-import { CursorScramble } from './js/variations/cursorScramble.js';
+import {CursorScramble} from "./js/variations/cursorScramble.js";
 
 const el = document.querySelector('[data-effect="cursor-scramble"]');
 const effect = new CursorScramble(el);

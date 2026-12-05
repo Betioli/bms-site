@@ -1,6 +1,6 @@
-import type { Metadata } from "next"
-import localFont from "next/font/local"
-import "./globals.css"
+import type {Metadata} from "next";
+import localFont from "next/font/local";
+import "./globals.css";
 
 // Familjen Grotesk — local variable font
 const familjenGrotesk = localFont({
@@ -8,7 +8,7 @@ const familjenGrotesk = localFont({
   variable: "--font-familjen",
   display: "swap",
   weight: "400 700",
-})
+});
 
 // Chillax — Fontshare variable
 const chillax = localFont({
@@ -16,7 +16,7 @@ const chillax = localFont({
   variable: "--font-chillax",
   display: "swap",
   weight: "200 700",
-})
+});
 
 // Bespoke Stencil — Fontshare variable
 const bespokeStencil = localFont({
@@ -24,7 +24,7 @@ const bespokeStencil = localFont({
   variable: "--font-bespoke",
   display: "swap",
   weight: "300 800",
-})
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agenciabms.vercel.app"),
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-}
+};
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
@@ -81,7 +81,7 @@ const localBusinessJsonLd = {
   },
   sameAs: ["https://instagram.com/bms_trafego"],
   serviceArea: "Jaboticabal e região",
-}
+};
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -144,31 +144,16 @@ const faqJsonLd = {
       },
     },
   ],
-}
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${familjenGrotesk.variable} ${chillax.variable} ${bespokeStencil.variable}`}
-    >
+    <html lang="pt-BR" className={`${familjenGrotesk.variable} ${chillax.variable} ${bespokeStencil.variable}`}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(localBusinessJsonLd)}} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(faqJsonLd)}} />
       </head>
-      <body className="bg-[#101319] text-white antialiased">
-        {children}
-      </body>
+      <body className="bg-[#101319] text-white antialiased">{children}</body>
     </html>
-  )
+  );
 }

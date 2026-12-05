@@ -1,12 +1,7 @@
-"use client"
+"use client";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
-import { LampContainer } from "@/components/ui/lamp"
+import {Accordion, AccordionContent, AccordionItem, AccordionTrigger} from "@/components/ui/accordion";
+import {LampContainer} from "@/components/ui/lamp";
 
 const questions = [
   {
@@ -24,8 +19,7 @@ const questions = [
   {
     value: "item-3",
     question: "O que vocês entregam no final?",
-    answer:
-      "Campanhas ativas, relatório de desempenho e acesso completo à sua conta. Nada fica preso comigo.",
+    answer: "Campanhas ativas, relatório de desempenho e acesso completo à sua conta. Nada fica preso comigo.",
   },
   {
     value: "item-4",
@@ -50,15 +44,13 @@ const questions = [
     answer:
       "É o dinheiro que vai direto para o Google ou Meta para exibir os anúncios. Você paga separado, direto na plataforma. A minha taxa é só pela gestão.",
   },
-]
+];
 
 export default function FaqSection() {
   return (
     <section id="faq" className="scroll-mt-24 bg-[#101319]">
       <LampContainer>
-        <h2 className="font-heading text-3xl font-bold text-white md:text-5xl">
-          Perguntas frequentes
-        </h2>
+        <h2 className="font-heading text-3xl font-bold text-white md:text-5xl">Perguntas frequentes</h2>
         <p className="mt-4 font-body text-base text-[#7A8CA9]">
           Dúvidas que todo dono de negócio tem antes de começar.
         </p>
@@ -66,12 +58,11 @@ export default function FaqSection() {
 
       <div className="mx-auto max-w-3xl px-4 pb-24 md:px-8">
         <Accordion type="single" collapsible defaultValue="item-1">
-          {questions.map(({ value, question, answer }, index) => (
+          {questions.map(({value, question, answer}, index) => (
             <AccordionItem
               key={value}
               value={value}
-              className={`border-[#1E242D] ${index === questions.length - 1 ? "border-b-0" : "border-b"}`}
-            >
+              className={`border-[#1E242D] ${index === questions.length - 1 ? "border-b-0" : "border-b"}`}>
               <AccordionTrigger className="font-body text-base text-white transition-colors duration-200 hover:text-[#FD0002] data-[state=open]:text-white md:text-lg [&>svg]:text-[#474F61]">
                 {question}
               </AccordionTrigger>
@@ -83,5 +74,5 @@ export default function FaqSection() {
         </Accordion>
       </div>
     </section>
-  )
+  );
 }

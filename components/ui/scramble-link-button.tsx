@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React, {
   useEffect,
@@ -9,78 +9,69 @@ import React, {
   type CSSProperties,
   type MouseEventHandler,
   type PointerEvent,
-} from "react"
-import { ArrowRight } from "lucide-react"
+} from "react";
+import {ArrowRight} from "lucide-react";
 
-const DEFAULT_BTN_TEXT = "Hover me"
-const DEFAULT_HREF = "#"
-const DEFAULT_HOVER_COLOR = "#ff6b00"
-const DEFAULT_SCRAMBLE_DURATION = 500
-const DEFAULT_STEP_MS = 30
-const DEFAULT_REVEAL_STAGGER = 1
-const COMPACT_LAYOUT_BREAKPOINT = 1025
-const GLYPHS = "abcdefghijklmnopqrstuvwxyz0123456789"
+const DEFAULT_BTN_TEXT = "Hover me";
+const DEFAULT_HREF = "#";
+const DEFAULT_HOVER_COLOR = "#ff6b00";
+const DEFAULT_SCRAMBLE_DURATION = 500;
+const DEFAULT_STEP_MS = 30;
+const DEFAULT_REVEAL_STAGGER = 1;
+const COMPACT_LAYOUT_BREAKPOINT = 1025;
+const GLYPHS = "abcdefghijklmnopqrstuvwxyz0123456789";
 
 interface GetScrambledTextOptions {
-  finalText: string
-  iteration: number
-  maxIterations: number
-  revealStagger: number
+  finalText: string;
+  iteration: number;
+  maxIterations: number;
+  revealStagger: number;
 }
 
-function getScrambledText({
-  finalText,
-  iteration,
-  maxIterations,
-  revealStagger,
-}: GetScrambledTextOptions): string {
-  let output = ""
+function getScrambledText({finalText, iteration, maxIterations, revealStagger}: GetScrambledTextOptions): string {
+  let output = "";
 
   for (let index = 0; index < finalText.length; index += 1) {
-    const char = finalText[index]
+    const char = finalText[index];
 
     if (char === " ") {
-      output += char
-      continue
+      output += char;
+      continue;
     }
 
-    const revealThreshold =
-      (((index + 1) / finalText.length) * maxIterations) / revealStagger
+    const revealThreshold = (((index + 1) / finalText.length) * maxIterations) / revealStagger;
 
     if (iteration >= revealThreshold) {
-      output += char
-      continue
+      output += char;
+      continue;
     }
 
-    output += GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
+    output += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
   }
 
-  return output
+  return output;
 }
 
 export interface ScrambleLinkButtonOwnProps {
-  btnText?: string
-  href?: string
-  className?: string
-  textClassName?: string
-  linkProps?: Partial<ComponentPropsWithoutRef<"a">>
-  hoverColor?: string
-  showLine?: boolean
-  lineClassName?: string
-  showArrow?: boolean
-  icon?: ComponentType<{ className?: string }>
-  iconClassName?: string
-  scrambleDuration?: number
-  stepMs?: number
-  revealStagger?: number
-  onClick?: MouseEventHandler<HTMLAnchorElement>
+  btnText?: string;
+  href?: string;
+  className?: string;
+  textClassName?: string;
+  linkProps?: Partial<ComponentPropsWithoutRef<"a">>;
+  hoverColor?: string;
+  showLine?: boolean;
+  lineClassName?: string;
+  showArrow?: boolean;
+  icon?: ComponentType<{className?: string}>;
+  iconClassName?: string;
+  scrambleDuration?: number;
+  stepMs?: number;
+  revealStagger?: number;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
 export type ScrambleLinkButtonProps = ScrambleLinkButtonOwnProps &
-  Omit<
-    ComponentPropsWithoutRef<"a">,
-    "href" | "onClick" | keyof ScrambleLinkButtonOwnProps
-  >
+  Omit<ComponentPropsWithoutRef<"a">, "href" | "onClick" | keyof ScrambleLinkButtonOwnProps>;
 
 export function ScrambleLinkButton({
   btnText = DEFAULT_BTN_TEXT,
@@ -100,80 +91,73 @@ export function ScrambleLinkButton({
   onClick,
   ...props
 }: ScrambleLinkButtonProps) {
-  const scrambleRef = useRef<HTMLSpanElement | null>(null)
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const scrambleRef = useRef<HTMLSpanElement | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [isCompactLayout, setIsCompactLayout] = useState(false)
-  const [isPressed, setIsPressed] = useState(false)
+  const [isCompactLayout, setIsCompactLayout] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
 
-  const activeTextStyle =
-    isCompactLayout && isPressed ? { color: hoverColor } : undefined
+  const activeTextStyle = isCompactLayout && isPressed ? {color: hoverColor} : undefined;
 
-  const activeLineStyle =
-    isCompactLayout && isPressed ? { color: hoverColor } : undefined
+  const activeLineStyle = isCompactLayout && isPressed ? {color: hoverColor} : undefined;
 
   const innerClassName = `relative inline-block ${
     showLine
       ? `w-fit after:absolute after:left-0 after:bottom-[-4%] after:h-[1.5px] after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-[450ms] after:ease-out after:content-[''] group-hover:after:origin-left group-hover:after:scale-x-100 ${lineClassName}`
       : ""
-  }`
+  }`;
 
   useEffect(() => {
     if (scrambleRef.current) {
-      scrambleRef.current.textContent = btnText
+      scrambleRef.current.textContent = btnText;
     }
 
     return () => {
       if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current)
+        clearTimeout(timeoutRef.current);
       }
-    }
-  }, [btnText])
+    };
+  }, [btnText]);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(
-      `(max-width: ${COMPACT_LAYOUT_BREAKPOINT - 1}px)`
-    )
+    const mediaQuery = window.matchMedia(`(max-width: ${COMPACT_LAYOUT_BREAKPOINT - 1}px)`);
 
     const syncCompactLayout = (event: MediaQueryList | MediaQueryListEvent) => {
-      const matches =
-        "matches" in event
-          ? event.matches
-          : (event as MediaQueryListEvent).matches
+      const matches = "matches" in event ? event.matches : (event as MediaQueryListEvent).matches;
 
-      setIsCompactLayout(matches)
+      setIsCompactLayout(matches);
 
       if (!matches) {
-        setIsPressed(false)
+        setIsPressed(false);
       }
-    }
+    };
 
-    syncCompactLayout(mediaQuery)
-    mediaQuery.addEventListener("change", syncCompactLayout)
+    syncCompactLayout(mediaQuery);
+    mediaQuery.addEventListener("change", syncCompactLayout);
 
     return () => {
-      mediaQuery.removeEventListener("change", syncCompactLayout)
-    }
-  }, [])
+      mediaQuery.removeEventListener("change", syncCompactLayout);
+    };
+  }, []);
 
   const runScramble = () => {
-    const element = scrambleRef.current
+    const element = scrambleRef.current;
 
     if (!element || !btnText.length) {
-      return
+      return;
     }
 
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
-      element.textContent = btnText
-      return
+      element.textContent = btnText;
+      return;
     }
 
     if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
+      clearTimeout(timeoutRef.current);
     }
 
-    let iteration = 0
-    const maxIterations = Math.max(1, Math.floor(scrambleDuration / stepMs))
+    let iteration = 0;
+    const maxIterations = Math.max(1, Math.floor(scrambleDuration / stepMs));
 
     const updateScramble = () => {
       element.textContent = getScrambledText({
@@ -181,42 +165,42 @@ export function ScrambleLinkButton({
         iteration,
         maxIterations,
         revealStagger,
-      })
+      });
 
       if (iteration >= maxIterations) {
-        element.textContent = btnText
-        return
+        element.textContent = btnText;
+        return;
       }
 
-      iteration += 1
-      timeoutRef.current = setTimeout(updateScramble, stepMs)
-    }
+      iteration += 1;
+      timeoutRef.current = setTimeout(updateScramble, stepMs);
+    };
 
-    updateScramble()
-  }
+    updateScramble();
+  };
 
   const onMouseEnter = () => {
-    runScramble()
-  }
+    runScramble();
+  };
 
   const handlePointerDown = (event: PointerEvent<HTMLAnchorElement>) => {
-    props.onPointerDown?.(event)
+    props.onPointerDown?.(event);
 
     if (!isCompactLayout || event.pointerType === "mouse") {
-      return
+      return;
     }
 
-    setIsPressed(true)
-    runScramble()
-  }
+    setIsPressed(true);
+    runScramble();
+  };
 
   const handlePointerUp = (event: PointerEvent<HTMLAnchorElement>) => {
-    props.onPointerUp?.(event)
-  }
+    props.onPointerUp?.(event);
+  };
 
   const handlePointerCancel = (event: PointerEvent<HTMLAnchorElement>) => {
-    props.onPointerCancel?.(event)
-  }
+    props.onPointerCancel?.(event);
+  };
 
   return (
     <a
@@ -234,13 +218,11 @@ export function ScrambleLinkButton({
         {
           "--scramble-hover-color": hoverColor,
         } as CSSProperties & Record<string, string>
-      }
-    >
+      }>
       <span className={innerClassName} style={activeLineStyle}>
         <span
           className={`pointer-events-none invisible inline-block select-none whitespace-pre [font-variant-ligatures:none] ${textClassName}`}
-          style={activeTextStyle}
-        >
+          style={activeTextStyle}>
           {btnText}
         </span>
 
@@ -248,21 +230,18 @@ export function ScrambleLinkButton({
           ref={scrambleRef}
           className={`absolute inset-0 inline-block whitespace-pre text-left [font-variant-ligatures:none] ${textClassName}`}
           style={activeTextStyle}
-          aria-label={btnText}
-        >
+          aria-label={btnText}>
           {btnText}
         </span>
       </span>
 
       {showArrow && Icon && (
-        <span
-          className={`inline-flex items-center justify-center ${iconClassName}`}
-        >
+        <span className={`inline-flex items-center justify-center ${iconClassName}`}>
           <Icon className="transition-transform duration-300 ease-in-out motion-reduce:rotate-0 motion-reduce:transition-none motion-safe:group-hover:-rotate-45 motion-safe:group-data-[pressed=true]:-rotate-45" />
         </span>
       )}
     </a>
-  )
+  );
 }
 
-export default ScrambleLinkButton
+export default ScrambleLinkButton;

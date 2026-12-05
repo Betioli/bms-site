@@ -1,12 +1,12 @@
-import NotchNavbar from "@/components/layout/notch-navbar"
-import Hero from "@/components/sections/hero"
-import PortfolioSection from "@/components/sections/portfolio"
-import TimelineSection from "@/components/sections/timeline"
-import ServicesSection from "@/components/sections/services"
-import AboutSection from "@/components/sections/about"
-import FaqSection from "@/components/sections/faq"
-import Footer from "@/components/layout/footer"
-import { Suspense } from "react"
+import NotchNavbar from "@/components/layout/notch-navbar";
+import Hero from "@/components/sections/hero";
+import PortfolioSection from "@/components/sections/portfolio";
+import TimelineSection from "@/components/sections/timeline";
+import ServicesSection from "@/components/sections/services";
+import AboutSection from "@/components/sections/about";
+import FaqSection from "@/components/sections/faq";
+import Footer from "@/components/layout/footer";
+import {Suspense} from "react";
 
 export default function Home() {
   return (
@@ -22,5 +22,5 @@ export default function Home() {
         <Footer />
       </Suspense>
     </main>
-  )
+  );
 }

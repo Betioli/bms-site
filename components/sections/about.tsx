@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import { WHATSAPP_URL } from "@/lib/constants"
+import {WHATSAPP_URL} from "@/lib/constants";
 import DuotoneTeamRoster, {
   type OpenRole,
   type RosterPaletteInput,
   type TeamMember,
-} from "@/components/ui/duotone-team-roster"
+} from "@/components/ui/duotone-team-roster";
 
 const BMS_PALETTE: RosterPaletteInput = {
   ground: "#101319",
@@ -15,7 +15,7 @@ const BMS_PALETTE: RosterPaletteInput = {
   ink: "#FFFFFF",
   shadow: "#101319",
   highlight: "#7A8CA9",
-}
+};
 
 const BMS_MEMBERS: TeamMember[] = [
   {
@@ -41,7 +41,7 @@ const BMS_MEMBERS: TeamMember[] = [
     bio: "Aprova ou reprova qualquer ideia com um olhar.",
     photo: undefined, // trocar por "/about/secretaria.jpg"
   },
-]
+];
 
 const BMS_OPEN_ROLES: OpenRole[] = [
   {
@@ -52,7 +52,7 @@ const BMS_OPEN_ROLES: OpenRole[] = [
     mark: "Você?",
     linkLabel: "Falar no WhatsApp",
   },
-]
+];
 
 export default function AboutSection() {
   return (
@@ -61,7 +61,7 @@ export default function AboutSection() {
         eyebrow="Conheça"
         title={"A\nequipe"}
         intro="A BMS é pequena de propósito: um gestor de tráfego focado em negócios locais de Jaboticabal e região, ajudado por um café e uma secretária muito exigente."
-        cta={{ label: "Falar com a BMS", href: WHATSAPP_URL }}
+        cta={{label: "Falar com a BMS", href: WHATSAPP_URL}}
         secondaryCta={null}
         palette={BMS_PALETTE}
         members={BMS_MEMBERS}
@@ -84,5 +84,5 @@ export default function AboutSection() {
         }}
       />
     </div>
-  )
+  );
 }
