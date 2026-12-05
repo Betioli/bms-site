@@ -13,23 +13,36 @@ const OUT_DIR = join(__dirname, "..", "public", "portfolio")
 if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true })
 
 const SITES = [
+    // ── Projetos pagos ────────────────────────────────────────────────────
     { file: "montabox.jpg", url: "https://vidracariamontabox.vercel.app" },
     { file: "clinica-inove.jpg", url: "https://clinicainove.github.io" },
     { file: "kibox.jpg", url: "https://vidracariakibox.github.io" },
+    { file: "esqualit.jpg", url: "https://esqualitaluminio.github.io" },
     { file: "alyara.jpg", url: "https://alyaravidracaria.github.io" },
-    { file: "bom-jesus-gas.jpg", url: "https://bomjesusgas.github.io" },
+
+    // ── Protótipos / pitches ──────────────────────────────────────────────
+    { file: "mecanica-david.jpg", url: "https://mecanicadodavid.github.io" },
+    { file: "carlos-lacerda.jpg", url: "https://betioli.github.io/Dr-Carlos-Lacerda/" },
+    { file: "raphaela.jpg", url: "https://raphaelavetcardio.github.io" },
+    { file: "tfa-guincho.jpg", url: "https://tfaguincho.github.io" },
+    { file: "daiane.jpg", url: "https://dradaianebalestrieiro.github.io" },
+    { file: "eletrode.jpg", url: "https://eletrode.github.io" },
 ]
 
 const browser = await chromium.launch()
-console.log("📸  Capturando screenshots do portfólio…\n")
+console.log("📸  Capturando screenshots do portfólio BMS…\n")
 
 for (const { file, url } of SITES) {
     const page = await browser.newPage()
     await page.setViewportSize({ width: 1440, height: 900 })
     try {
         await page.goto(url, { waitUntil: "networkidle", timeout: 30_000 })
-        await page.waitForTimeout(800) // deixa animações estabilizarem
-        await page.screenshot({ path: join(OUT_DIR, file), type: "jpeg", quality: 92 })
+        await page.waitForTimeout(1000)
+        await page.screenshot({
+            path: join(OUT_DIR, file),
+            type: "jpeg",
+            quality: 90,
+        })
         console.log(`  ✓  ${file}`)
     } catch (err) {
         console.error(`  ✗  ${file}: ${err.message}`)
