@@ -119,19 +119,21 @@ const topJourneyData: JourneyItem[] = [
     id: "etapa-1",
     year: "Etapa 1",
     month: "Janeiro",
-    content: "Google Meu Negócio otimizado — seu negócio aparece quando o cliente busca perto de você.",
+    content: "Google Meu Negócio otimizado — para ser uma opção sempre que o cliente buscar pelo que você vende.",
   },
   {
     id: "etapa-2",
     year: "Etapa 2",
     month: "Março",
-    content: "Site profissional no ar — uma página que converte visita em contato, direto no WhatsApp.",
+    content:
+      "Site profissional no ar com tudo sobre o que você vende, fotos, dúvidas e depoimentos pois pessoas compram de pessoas,— Mais visitas Mais clientes.",
   },
   {
     id: "etapa-3",
     year: "Etapa 3",
     month: "Junho",
-    content: "Tráfego pago ativo — anúncios no Google e Instagram levando o cliente certo até você.",
+    content:
+      "Tráfego pago ativo — anúncios no Google e ou no Instagram, levando o cliente certo até você, sem uma base sólida o tráfego não funciona.",
   },
 ];
 
@@ -167,13 +169,13 @@ const allJourneyItems: JourneyItem[] = [...topJourneyData, ...bottomJourneyData]
 // Componente principal
 // ---------------------------------------------------------------------------
 export default function Timeline({
-  title = "Como seu negócio cresce",
+  title = "Plano idel",
   periodLabel = "Do zero ao topo",
   textColor = "#ffffff",
   mutedTextColor = "#7A8CA9",
   activeColor = "#FD0002",
-  socialColor = "#474F61",
-  backgroundColor = "#101319",
+  socialColor = "#7A8CA9",
+  backgroundColor = "#fff",
   imageUrl = "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
   imageAlt = "Gestão de tráfego e redes sociais",
   duration,
@@ -379,9 +381,19 @@ export default function Timeline({
     <section
       ref={sectionRef}
       id="jornada"
-      className="h-[200vw] max-[600px]:h-[400vh] w-full relative"
+      className="h-[200vw] max-[600px]:h-[400vh] w-full overflow-x-clip relative"
       style={sectionStyle}>
-      <div className="h-screen w-screen sticky top-[0%] pt-[10%] overflow-hidden max-[600px]:top-[5%]">
+      {/* Filtro SVG granulado — pincel spray */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <filter id="paint-grain" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={3} seed={12} result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
+
+      <div className="h-screen w-full sticky top-[0%] pt-[10%] overflow-hidden max-[600px]:top-[5%]">
         <div
           ref={wholeSliderRef}
           className="mr-[2vw] flex h-[30vw] w-[240vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[80vh] max-[600px]:w-[800vw] max-[600px]:px-[7vw]">
@@ -391,16 +403,16 @@ export default function Timeline({
           </div>
 
           {/* ── Área de timeline ─────────────────────────────────────────── */}
-          <div className="relative h-full w-full">
+          <div className="relative h-full w-full" style={{filter: "url(#paint-grain)"}}>
             {/* ── Linha da jornada principal (vermelha, centro) ───────────── */}
             <div className="w-full absolute left-0 top-[49%] translate-y-[-50%] flex items-center h-fit">
               <div
-                className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] rounded-full flex-shrink-0"
+                className="h-[1.3vw] max-[600px]:h-[3.5vw] max-[600px]:w-[3.5vw] w-[1.3vw] rounded-full flex-shrink-0"
                 style={activeStyle}
               />
-              <div className="h-px w-[0%] rounded-full journey-line" style={activeStyle} />
+              <div className="h-[3px] w-[0%] rounded-full journey-line" style={activeStyle} />
               <div
-                className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] rounded-full flex-shrink-0"
+                className="h-[1.3vw] max-[600px]:h-[3.5vw] max-[600px]:w-[3.5vw] w-[1.3vw] rounded-full flex-shrink-0"
                 style={activeStyle}
               />
             </div>
@@ -409,10 +421,10 @@ export default function Timeline({
             {/* Fica 8vw abaixo da linha principal */}
             <div className="w-full absolute left-0 top-[49%] translate-y-[300%] flex items-center h-fit max-[600px]:translate-y-[200%]">
               <div
-                className="h-[.5vw] max-[600px]:h-[1.5vw] max-[600px]:w-[1.5vw] w-[.5vw] rounded-full flex-shrink-0 opacity-60"
+                className="h-[1.1vw] max-[600px]:h-[3vw] max-[600px]:w-[3vw] w-[1.1vw] rounded-full flex-shrink-0 opacity-80"
                 style={socialStyle}
               />
-              <div className="h-px w-[0%] rounded-full social-line opacity-60" style={socialStyle} />
+              <div className="h-[3px] w-[0%] rounded-full social-line opacity-80" style={socialStyle} />
               {/* Label da linha social */}
               <span
                 className="ml-[1vw] text-[.9vw] max-[600px]:text-[2.5vw] whitespace-nowrap opacity-50 font-[var(--font-chillax)] tracking-widest uppercase"
@@ -441,10 +453,10 @@ export default function Timeline({
                     {/* Haste vertical + ponto */}
                     <div className="w-full absolute left-0 bottom-0 top-0 h-full">
                       <div
-                        className={`size-[1vw] max-[600px]:size-[2.5vw] translate-x-[-50%] relative aspect-square rounded-full jd-${item.id}`}
+                        className={`size-[1.3vw] max-[600px]:size-[3.5vw] translate-x-[-50%] relative aspect-square rounded-full jd-${item.id}`}
                         style={activeStyle}
                       />
-                      <div className={`h-[94%] w-px origin-bottom rounded-full jl-${item.id}`} style={activeStyle} />
+                      <div className={`h-[94%] w-[3px] origin-bottom rounded-full jl-${item.id}`} style={activeStyle} />
                     </div>
 
                     {/* Texto */}
@@ -485,11 +497,11 @@ export default function Timeline({
                     {/* Haste + ponto (cinza, menores) */}
                     <div className="w-full absolute left-0 bottom-[-1%] h-full">
                       <div
-                        className={`h-[94%] origin-top w-px rounded-full max-[600px]:h-full jl-${item.id} opacity-70`}
+                        className={`h-[94%] origin-top w-[3px] rounded-full max-[600px]:h-full jl-${item.id} opacity-80`}
                         style={socialStyle}
                       />
                       <div
-                        className={`size-[.8vw] max-[600px]:size-[2vw] translate-x-[-50%] relative w-auto aspect-square rounded-full jd-${item.id} opacity-70`}
+                        className={`size-[1.1vw] max-[600px]:size-[3vw] translate-x-[-50%] relative w-auto aspect-square rounded-full jd-${item.id} opacity-80`}
                         style={socialStyle}
                       />
                     </div>
