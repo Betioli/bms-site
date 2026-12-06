@@ -1,219 +1,517 @@
+// components/ui/timeline.tsx
+// Adaptado do Hyperiux Vault para o projeto BMS
+// Linha principal: jornada do cliente (3 etapas)
+// Linha paralela: criação de conteúdo em redes sociais
 "use client";
 
-import {useEffect, useRef} from "react";
-import {gsap} from "@/lib/gsap";
-import {
-  ChangelogContent,
-  type Release,
-} from "@/components/shadcn-studio/blocks/timeline-component-05/timeline-component-05";
-import {Badge} from "@/components/ui/badge";
-import {Accordion, AccordionContent, AccordionItem, AccordionTrigger} from "@/components/ui/accordion";
+import {type CSSProperties, useLayoutEffect, useRef, useSyncExternalStore} from "react";
+import gsap from "gsap";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
+import {SplitText} from "gsap/SplitText";
 
-const RELEASES: Release[] = [
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+}
+
+/* useGSAP inline — mesma implementação do Hyperiux */
+function useGSAP(
+  callback: () => void | (() => void),
+  options?: {
+    dependencies?: unknown[];
+    scope?: {current: Element | null} | Element | null;
+  },
+) {
+  const deps = options?.dependencies ?? [];
+  const scope = options?.scope;
+  const ctxRef = useRef<gsap.Context | null>(null);
+  const cleanupRef = useRef<(() => void) | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    const el = scope && typeof scope === "object" && "current" in scope ? scope.current : (scope as Element | null);
+    ctxRef.current = gsap.context(() => {}, el ?? undefined);
+    return () => {
+      cleanupRef.current?.();
+      cleanupRef.current = undefined;
+      ctxRef.current?.revert();
+      ctxRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!ctxRef.current) return;
+    cleanupRef.current?.();
+    const ret = ctxRef.current.add(callback);
+    cleanupRef.current = typeof ret === "function" ? ret : undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
+// ---------------------------------------------------------------------------
+// Tipos
+// ---------------------------------------------------------------------------
+const monthOrder = {
+  Janeiro: 1,
+  Fevereiro: 2,
+  Março: 3,
+  Abril: 4,
+  Maio: 5,
+  Junho: 6,
+  Julho: 7,
+  Agosto: 8,
+  Setembro: 9,
+  Outubro: 10,
+  Novembro: 11,
+  Dezembro: 12,
+} as const;
+type Month = keyof typeof monthOrder;
+
+type JourneyItem = {
+  id: string;
+  year: string;
+  month: Month;
+  content: string;
+};
+
+type SplitTextInstance = InstanceType<typeof SplitText>;
+
+export type TimelineProps = {
+  title?: string;
+  periodLabel?: string;
+  textColor?: string;
+  mutedTextColor?: string;
+  activeColor?: string;
+  socialColor?: string;
+  backgroundColor?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  duration?: number;
+  scrollDuration?: number;
+};
+
+// ---------------------------------------------------------------------------
+// Reduced motion
+// ---------------------------------------------------------------------------
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(cb: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  mql.addEventListener("change", cb);
+  return () => mql.removeEventListener("change", cb);
+}
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia?.(REDUCED_MOTION_QUERY)?.matches ?? false;
+}
+function getServerReducedMotionSnapshot() {
+  return false;
+}
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(subscribeToReducedMotion, getReducedMotionSnapshot, getServerReducedMotionSnapshot);
+}
+
+// ---------------------------------------------------------------------------
+// Dados — Jornada do cliente (linha principal, topo)
+// ---------------------------------------------------------------------------
+const topJourneyData: JourneyItem[] = [
   {
-    version: "Passo 1",
-    date: "Comece aqui",
-    content: (
-      <div className="space-y-3">
-        <h3 className="text-xl font-bold text-white" style={{fontFamily: "var(--font-familjen), var(--font-heading)"}}>
-          Google Meu Negócio
-        </h3>
-        <p
-          className="text-sm leading-relaxed text-[#7A8CA9] md:text-base"
-          style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-          Seu negócio aparece quando alguém busca o que você vende perto daqui. Sem anúncio, sem custo por clique.
-        </p>
-      </div>
-    ),
+    id: "etapa-1",
+    year: "Etapa 1",
+    month: "Janeiro",
+    content: "Google Meu Negócio otimizado — seu negócio aparece quando o cliente busca perto de você.",
   },
   {
-    version: "Passo 2",
-    date: "Depois",
-    content: (
-      <div className="space-y-3">
-        <h3 className="text-xl font-bold text-white" style={{fontFamily: "var(--font-familjen), var(--font-heading)"}}>
-          Site profissional
-        </h3>
-        <p
-          className="text-sm leading-relaxed text-[#7A8CA9] md:text-base"
-          style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-          Uma página que trabalha por você enquanto você dorme. Domínio, hospedagem e integração inclusos no primeiro
-          ano.
-        </p>
-      </div>
-    ),
+    id: "etapa-2",
+    year: "Etapa 2",
+    month: "Março",
+    content: "Site profissional no ar — uma página que converte visita em contato, direto no WhatsApp.",
   },
   {
-    version: "Passo 3",
-    date: "Em seguida",
-    content: (
-      <div className="space-y-4">
-        <div className="space-y-3">
-          <h3
-            className="text-xl font-bold text-white"
-            style={{fontFamily: "var(--font-familjen), var(--font-heading)"}}>
-            Tráfego pago
-          </h3>
-          <p
-            className="text-sm leading-relaxed text-[#7A8CA9] md:text-base"
-            style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-            Campanhas no Google ou Instagram gerenciadas do início ao fim. Você define a verba, eu entrego o resultado.
-          </p>
-        </div>
-
-        <Accordion type="multiple" defaultValue={["item-1"]} className="w-full border-none">
-          <AccordionItem value="item-1" className="bg-transparent">
-            <AccordionTrigger className="px-0 hover:no-underline [&>svg]:size-5">
-              <Badge
-                className="h-6 rounded-sm border-none bg-[#FD0002]/10 px-2.5 text-[#FD0002]"
-                style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-                Google Ads
-              </Badge>
-            </AccordionTrigger>
-            <AccordionContent
-              className="text-sm leading-relaxed text-[#7A8CA9]"
-              style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-              Google pega quem já está procurando.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="item-2" className="bg-transparent">
-            <AccordionTrigger className="px-0 hover:no-underline [&>svg]:size-5">
-              <Badge
-                className="h-6 rounded-sm border-none bg-[#FD0002]/10 px-2.5 text-[#FD0002]"
-                style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-                Instagram Ads
-              </Badge>
-            </AccordionTrigger>
-            <AccordionContent
-              className="text-sm leading-relaxed text-[#7A8CA9]"
-              style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-              Instagram alcança quem ainda não te conhece mas vai querer.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </div>
-    ),
+    id: "etapa-3",
+    year: "Etapa 3",
+    month: "Junho",
+    content: "Tráfego pago ativo — anúncios no Google e Instagram levando o cliente certo até você.",
   },
 ];
 
-export default function TimelineSection() {
+// ---------------------------------------------------------------------------
+// Dados — Redes sociais (linha paralela, base)
+// ---------------------------------------------------------------------------
+const bottomJourneyData: JourneyItem[] = [
+  {
+    id: "social-1",
+    year: "Paralelo",
+    month: "Fevereiro",
+    content: "Identidade visual e bio otimizados — perfil que transmite confiança antes do primeiro clique.",
+  },
+  {
+    id: "social-2",
+    year: "Paralelo",
+    month: "Abril",
+    content: "Conteúdo estratégico — posts que educam, engajam e posicionam como referência local.",
+  },
+  {
+    id: "social-3",
+    year: "Paralelo",
+    month: "Julho",
+    content: "Reels e stories de resultado — vídeos curtos mostrando o antes e depois do seu negócio.",
+  },
+];
+
+const allJourneyItems: JourneyItem[] = [...topJourneyData, ...bottomJourneyData].sort((a, b) => {
+  return monthOrder[a.month] - monthOrder[b.month];
+});
+
+// ---------------------------------------------------------------------------
+// Componente principal
+// ---------------------------------------------------------------------------
+export default function Timeline({
+  title = "Como seu negócio cresce",
+  periodLabel = "Do zero ao topo",
+  textColor = "#ffffff",
+  mutedTextColor = "#7A8CA9",
+  activeColor = "#FD0002",
+  socialColor = "#474F61",
+  backgroundColor = "#101319",
+  imageUrl = "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
+  imageAlt = "Gestão de tráfego e redes sociais",
+  duration,
+  scrollDuration = 1.2,
+}: TimelineProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const wholeSliderRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const animationDuration = duration ?? scrollDuration;
+  const normalizedDuration = Math.max(0.2, animationDuration);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+  const sectionStyle: CSSProperties = {color: textColor, backgroundColor};
+  const activeStyle: CSSProperties = {backgroundColor: activeColor};
+  const socialStyle: CSSProperties = {backgroundColor: socialColor};
+  const mutedTextStyle: CSSProperties = {color: mutedTextColor};
 
-    const mm = gsap.matchMedia();
-    const ctx = gsap.context(() => {
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const steps = gsap.utils.toArray<HTMLElement>("[data-timeline-step]", section);
+  // ── Scroll horizontal principal ────────────────────────────────────────
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
 
-        steps.forEach((step) => {
-          gsap.from(step, {
-            opacity: 0,
-            y: 40,
-            duration: 0.9,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: step,
-              start: "top 80%",
-              once: true,
-            },
-          });
+      const isMobile = window.innerWidth < 600;
+      const slidePercent = isMobile ? -57 : -65;
+      const lineWidth = isMobile ? "65%" : "98%";
+      const lineStart = isMobile ? "top 30%" : "top 25%";
+      const slideEnd = isMobile ? "82% 50%" : "92% bottom";
+      const lineEnd = isMobile ? "80% 50%" : "92% bottom";
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: slideEnd,
+          scrub: true,
+        },
+        defaults: {ease: "none"},
+      });
+
+      tl.fromTo(wholeSliderRef.current, {xPercent: 0}, {xPercent: slidePercent});
+
+      if (reducedMotion) {
+        gsap.set(".journey-line", {width: lineWidth});
+        gsap.set(".social-line", {width: lineWidth});
+        return;
+      }
+
+      // Linha da jornada principal (vermelha)
+      gsap.to(".journey-line", {
+        width: lineWidth,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: lineStart,
+          end: lineEnd,
+          scrub: true,
+        },
+      });
+
+      // Linha de redes sociais (cinza escuro) — começa ligeiramente depois
+      gsap.to(".social-line", {
+        width: lineWidth,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: isMobile ? "top 35%" : "top 30%",
+          end: lineEnd,
+          scrub: true,
+        },
+      });
+    },
+    {dependencies: [reducedMotion], scope: sectionRef},
+  );
+
+  // ── Animação por item ──────────────────────────────────────────────────
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const items = allJourneyItems;
+
+      if (reducedMotion) {
+        items.forEach((item) => {
+          gsap.set(`.jl-${item.id}`, {scaleY: 1});
+          gsap.set(`.jd-${item.id}`, {scale: 1});
+          gsap.set(`.title-${item.id}`, {opacity: 1, clearProps: "transform"});
+          gsap.set(`.description-${item.id}`, {opacity: 1, clearProps: "transform"});
         });
+        return;
+      }
 
-        const parallel = section.querySelector<HTMLElement>("[data-timeline-parallel]");
-        if (parallel) {
-          gsap.from(parallel, {
-            opacity: 0,
-            y: 40,
-            duration: 0.9,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: parallel,
-              start: "top 90%",
-              once: true,
-            },
-          });
-        }
+      items.forEach((item) => {
+        gsap.set(`.jl-${item.id}`, {scaleY: 0, transformOrigin: "bottom bottom"});
+        gsap.set(`.jd-${item.id}`, {scale: 0});
+        gsap.set(`.title-${item.id}`, {opacity: 1});
+        gsap.set(`.description-${item.id}`, {opacity: 1});
+      });
 
-        const lines = gsap.utils.toArray<HTMLElement>("[data-timeline-line]", section);
+      const titleSplits: Partial<Record<string, SplitTextInstance>> = {};
+      const descriptionSplits: Partial<Record<string, SplitTextInstance>> = {};
 
-        lines.forEach((line) => {
-          gsap.fromTo(
-            line,
-            {scaleY: 0},
-            {
-              scaleY: 1,
-              ease: "none",
-              transformOrigin: "top center",
-              scrollTrigger: {
-                trigger: line.closest("[data-timeline-step]") ?? line,
-                start: "top 75%",
-                end: "bottom 75%",
-                scrub: 0.8,
-              },
-            },
-          );
+      items.forEach((item) => {
+        titleSplits[item.id] = new SplitText(`.title-${item.id}`, {
+          type: "chars, words, lines",
+          mask: "lines",
+        });
+        descriptionSplits[item.id] = new SplitText(`.description-${item.id}`, {
+          type: "chars, words, lines",
+          mask: "lines",
         });
       });
-    }, sectionRef);
 
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
-  }, []);
+      const createItemTimeline = (item: JourneyItem, startPos: number, endPos: number) => {
+        const lineSelector = `.jl-${item.id}`;
+        const dotSelector = `.jd-${item.id}`;
+        const titleLines = titleSplits[item.id]?.lines || [];
+        const descriptionLines = descriptionSplits[item.id]?.lines || [];
+
+        const isTop = topJourneyData.some((t) => t.id === item.id);
+
+        if (!isTop) {
+          gsap.set(lineSelector, {transformOrigin: "top top"});
+        }
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: `${startPos}% 30%`,
+            end: `${endPos}% 50%`,
+            scrub: true,
+          },
+        });
+
+        timeline
+          .to(lineSelector, {scaleY: 1, duration: normalizedDuration * 0.4})
+          .to(dotSelector, {scale: 1, duration: normalizedDuration * 0.4}, "<")
+          .fromTo(
+            titleLines,
+            {y: 100},
+            {
+              y: 0,
+              delay: -0.8 * normalizedDuration,
+              duration: normalizedDuration,
+              stagger: 0.02,
+              ease: "power2.out",
+            },
+          )
+          .fromTo(
+            descriptionLines,
+            {y: 100},
+            {
+              y: 0,
+              duration: normalizedDuration,
+              stagger: 0.02,
+              ease: "power2.out",
+            },
+            "<",
+          );
+
+        return timeline;
+      };
+
+      const positions: ReadonlyArray<readonly [number, number]> =
+        window.innerWidth < 600
+          ? [
+              [22, 32],
+              [28, 38],
+              [36, 46],
+              [45, 55],
+              [52, 62],
+              [60, 70],
+            ]
+          : [
+              [6, 26],
+              [16, 36],
+              [26, 46],
+              [35, 55],
+              [45, 65],
+              [55, 75],
+            ];
+
+      items.forEach((item, index) => {
+        const [startPos, endPos] = positions[index];
+        createItemTimeline(item, startPos, endPos);
+      });
+
+      const handleResize = () => {
+        ScrollTrigger.refresh();
+      };
+      window.addEventListener("resize", handleResize);
+
+      return () => {
+        Object.values(titleSplits).forEach((s) => s?.revert?.());
+        Object.values(descriptionSplits).forEach((s) => s?.revert?.());
+        window.removeEventListener("resize", handleResize);
+      };
+    },
+    {dependencies: [normalizedDuration, reducedMotion], scope: sectionRef},
+  );
 
   return (
     <section
       ref={sectionRef}
       id="jornada"
-      aria-labelledby="jornada-heading"
-      className="scroll-mt-24 bg-[#101319] py-24 md:py-32">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* ── Cabeçalho centralizado ── */}
-        <div className="mb-14 text-center md:mb-16">
-          <div className="mb-4 inline-flex">
-            <span
-              className="rounded-full border border-[#474F61]/40 bg-[#1E242D] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#7A8CA9]"
-              style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-              JORNADA
-            </span>
+      className="h-[200vw] max-[600px]:h-[400vh] w-full relative"
+      style={sectionStyle}>
+      <div className="h-screen w-screen sticky top-[0%] pt-[10%] overflow-hidden max-[600px]:top-[5%]">
+        <div
+          ref={wholeSliderRef}
+          className="mr-[2vw] flex h-[30vw] w-[240vw] items-center gap-[5vw] px-[5vw] max-[600px]:h-[80vh] max-[600px]:w-[800vw] max-[600px]:px-[7vw]">
+          {/* ── Imagem lateral ───────────────────────────────────────────── */}
+          <div className="h-full w-[30vw] overflow-hidden rounded-[1vw] flex-shrink-0 max-[600px]:h-[65vw] max-[600px]:w-[85vw] max-[600px]:rounded-[5vw]">
+            <img src={imageUrl} alt={imageAlt} draggable={false} className="h-full w-full object-cover" />
           </div>
 
-          <h2
-            id="jornada-heading"
-            className="text-3xl font-bold text-white md:text-5xl"
-            style={{fontFamily: "var(--font-familjen), var(--font-heading)"}}>
-            Por onde começar
-          </h2>
+          {/* ── Área de timeline ─────────────────────────────────────────── */}
+          <div className="relative h-full w-full">
+            {/* ── Linha da jornada principal (vermelha, centro) ───────────── */}
+            <div className="w-full absolute left-0 top-[49%] translate-y-[-50%] flex items-center h-fit">
+              <div
+                className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] rounded-full flex-shrink-0"
+                style={activeStyle}
+              />
+              <div className="h-px w-[0%] rounded-full journey-line" style={activeStyle} />
+              <div
+                className="h-[.8vw] max-[600px]:h-[2vw] max-[600px]:w-[2vw] w-[.8vw] rounded-full flex-shrink-0"
+                style={activeStyle}
+              />
+            </div>
 
-          <p
-            className="mx-auto mt-4 max-w-xl text-base text-[#7A8CA9]"
-            style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-            Três passos, nessa ordem, para o seu negócio ser encontrado por quem procura.
-          </p>
-        </div>
+            {/* ── Linha de redes sociais (cinza, abaixo da linha central) ── */}
+            {/* Fica 8vw abaixo da linha principal */}
+            <div className="w-full absolute left-0 top-[49%] translate-y-[300%] flex items-center h-fit max-[600px]:translate-y-[200%]">
+              <div
+                className="h-[.5vw] max-[600px]:h-[1.5vw] max-[600px]:w-[1.5vw] w-[.5vw] rounded-full flex-shrink-0 opacity-60"
+                style={socialStyle}
+              />
+              <div className="h-px w-[0%] rounded-full social-line opacity-60" style={socialStyle} />
+              {/* Label da linha social */}
+              <span
+                className="ml-[1vw] text-[.9vw] max-[600px]:text-[2.5vw] whitespace-nowrap opacity-50 font-[var(--font-chillax)] tracking-widest uppercase"
+                style={{color: socialColor}}>
+                Redes sociais
+              </span>
+            </div>
 
-        {/* ── Etapas da jornada ── */}
-        <ChangelogContent releases={RELEASES} />
+            {/* ── Metade superior: título + etapas da jornada ─────────────── */}
+            <div className="flex h-1/2 w-full items-center justify-start gap-[.5vw]">
+              {/* Título */}
+              <div className="h-full w-[20%] pt-[2vw] max-[600px]:h-fit max-[600px]:pt-[5vw]">
+                <h2
+                  className="w-[65%] text-[3vw] leading-[0.95] max-[600px]:text-[8.5vw]"
+                  style={{fontFamily: "var(--font-familjen)"}}>
+                  {title}
+                </h2>
+              </div>
 
-        {/* ── Bloco em paralelo ── */}
-        <div data-timeline-parallel className="mt-2 rounded-xl border border-[#474F61] bg-[#1E242D] p-6 md:p-8">
-          <p
-            className="text-base font-medium tracking-wide text-white md:text-lg"
-            style={{fontFamily: "var(--font-bespoke), var(--font-accent)"}}>
-            Em paralelo, o tempo todo
-          </p>
-          <p
-            className="mt-2 text-sm text-[#7A8CA9] md:text-base"
-            style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-            Criação de conteúdo simples nas redes sociais.
-          </p>
+              {/* Itens topo */}
+              <div className="w-full flex h-full gap-x-[15vw] max-[600px]:gap-x-[40vw]">
+                {topJourneyData.map((item) => (
+                  <div
+                    key={`top-${item.id}`}
+                    className="relative h-full w-[30vw] px-[3vw] max-[600px]:flex max-[600px]:w-[70vw] max-[600px]:flex-col max-[600px]:px-[7vw]">
+                    {/* Haste vertical + ponto */}
+                    <div className="w-full absolute left-0 bottom-0 top-0 h-full">
+                      <div
+                        className={`size-[1vw] max-[600px]:size-[2.5vw] translate-x-[-50%] relative aspect-square rounded-full jd-${item.id}`}
+                        style={activeStyle}
+                      />
+                      <div className={`h-[94%] w-px origin-bottom rounded-full jl-${item.id}`} style={activeStyle} />
+                    </div>
+
+                    {/* Texto */}
+                    <div className="mt-[-1vw] space-y-[1vw] max-[600px]:mt-[-2vw]">
+                      <h4
+                        className={`title-${item.id} text-[2.5vw] leading-none max-[600px]:text-[6.4vw]`}
+                        style={{fontFamily: "var(--font-familjen)"}}>
+                        {item.year}
+                      </h4>
+                      <p
+                        className={`description-${item.id} w-[90%] text-[1.5vw] leading-[1.15] max-[600px]:w-[90%] max-[600px]:text-[4.8vw]`}
+                        style={{...mutedTextStyle, fontFamily: "var(--font-chillax)"}}>
+                        {item.content}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* ── Metade inferior: período + redes sociais ─────────────────── */}
+            <div className="h-1/2 flex items-center justify-start w-full">
+              {/* Label período */}
+              <div className="w-[34%] pt-[2vw] max-[600px]:pt-[5vw] max-[600px]:w-[30%] h-full">
+                <p
+                  className="text-[1.65vw] leading-none max-[600px]:text-[4.2vw]"
+                  style={{...mutedTextStyle, fontFamily: "var(--font-chillax)"}}>
+                  {periodLabel}
+                </p>
+              </div>
+
+              {/* Itens base — redes sociais */}
+              <div className="w-full flex h-full gap-x-[20vw] ml-[7vw] max-[600px]:gap-x-[40vw] max-[600px]:ml-[7vw]">
+                {bottomJourneyData.map((item) => (
+                  <div
+                    key={`bottom-${item.id}`}
+                    className="relative h-full w-[25vw] px-[3vw] max-[600px]:w-[70vw] max-[600px]:px-[7vw]">
+                    {/* Haste + ponto (cinza, menores) */}
+                    <div className="w-full absolute left-0 bottom-[-1%] h-full">
+                      <div
+                        className={`h-[94%] origin-top w-px rounded-full max-[600px]:h-full jl-${item.id} opacity-70`}
+                        style={socialStyle}
+                      />
+                      <div
+                        className={`size-[.8vw] max-[600px]:size-[2vw] translate-x-[-50%] relative w-auto aspect-square rounded-full jd-${item.id} opacity-70`}
+                        style={socialStyle}
+                      />
+                    </div>
+
+                    {/* Texto */}
+                    <div className="flex h-full w-full flex-col justify-end space-y-[1vw]">
+                      <h4
+                        className={`title-${item.id} text-[2vw] leading-none max-[600px]:text-[5.5vw] opacity-80`}
+                        style={{fontFamily: "var(--font-familjen)", color: socialColor}}>
+                        {item.year}
+                      </h4>
+                      <p
+                        className={`description-${item.id} w-[90%] text-[1.3vw] leading-[1.15] max-[600px]:w-[90%] max-[600px]:text-[4.2vw] opacity-70`}
+                        style={{color: mutedTextColor, fontFamily: "var(--font-chillax)"}}>
+                        {item.content}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

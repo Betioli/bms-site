@@ -10,7 +10,7 @@ export default function Portfolio() {
         slides={PORTFOLIO_SLIDES}
         label="Portfólio BMS"
         bend={0.52}
-        background="#000000bd"
+        background="#000000"
         ink="#ffffff"
         height="100svh"
       />

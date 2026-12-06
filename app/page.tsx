@@ -1,7 +1,8 @@
 import NotchNavbar from "@/components/layout/notch-navbar";
 import Hero from "@/components/sections/hero";
 import PortfolioSection from "@/components/sections/portfolio";
-import TimelineSection from "@/components/sections/timeline";
+// import TimelineSection from "@/components/sections/timeline";
+import Jornada from "@/components/sections/jornada";
 import ServicesSection from "@/components/sections/services";
 import AboutSection from "@/components/sections/about";
 import FaqSection from "@/components/sections/faq";
@@ -14,7 +15,8 @@ export default function Home() {
       <NotchNavbar />
       <Hero />
       <PortfolioSection />
-      <TimelineSection />
+      {/* <TimelineSection /> */}
+      <Jornada />
       <ServicesSection />
       <AboutSection />
       <FaqSection />
