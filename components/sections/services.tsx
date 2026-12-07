@@ -119,18 +119,18 @@ export default function ServicesSection() {
         {/* ── Cabeçalho ── */}
         <div className="mb-12 text-center md:mb-16">
           <div className="mb-4 inline-flex">
-            <span
+            {/* <span
               className="rounded-full border border-[#474F61]/50 bg-[#101319] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#7A8CA9]"
               style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
               SERVIÇOS
-            </span>
+            </span> */}
           </div>
 
           <h2
             id="servicos-heading"
             className="text-3xl font-bold text-white md:text-5xl"
             style={{fontFamily: "var(--font-familjen), var(--font-heading)"}}>
-            O que a BMS faz
+            Nossos serviços
           </h2>
 
           <p className="mt-4 text-base text-[#474F61]" style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
@@ -186,8 +186,8 @@ export default function ServicesSection() {
             showArrow
             hoverColor="#FFFFFF"
             data-track="whatsapp_click"
+            className="chanfro min-h-[44px] justify-center bg-[#FD0002] px-6 py-3 font-normal text-white transition-colors hover:bg-[#B30715] hover:!text-white w-full sm:w-auto"
             data-location="services"
-            className="min-h-[44px] justify-center rounded-full bg-[#FD0002] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#B30715] hover:!text-white"
           />
         </div>
       </div>

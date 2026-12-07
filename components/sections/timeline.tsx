@@ -172,9 +172,9 @@ export default function Timeline({
   title = "Plano idel",
   periodLabel = "Do zero ao topo",
   textColor = "#ffffff",
-  mutedTextColor = "#7A8CA9",
+  mutedTextColor = "#050353",
   activeColor = "#FD0002",
-  socialColor = "#7A8CA9",
+  socialColor = "lime",
   backgroundColor = "#fff",
   imageUrl = "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
   imageAlt = "Gestão de tráfego e redes sociais",
@@ -403,17 +403,20 @@ export default function Timeline({
           </div>
 
           {/* ── Área de timeline ─────────────────────────────────────────── */}
-          <div className="relative h-full w-full" style={{filter: "url(#paint-grain)"}}>
+          <div className="relative h-full w-full">
             {/* ── Linha da jornada principal (vermelha, centro) ───────────── */}
             <div className="w-full absolute left-0 top-[49%] translate-y-[-50%] flex items-center h-fit">
               <div
                 className="h-[1.3vw] max-[600px]:h-[3.5vw] max-[600px]:w-[3.5vw] w-[1.3vw] rounded-full flex-shrink-0"
-                style={activeStyle}
+                style={{...activeStyle, filter: "url(#paint-grain)"}}
               />
-              <div className="h-[3px] w-[0%] rounded-full journey-line" style={activeStyle} />
+              <div
+                className="h-[6px] w-[0%] rounded-full journey-line"
+                style={{...activeStyle, filter: "url(#paint-grain)"}}
+              />
               <div
                 className="h-[1.3vw] max-[600px]:h-[3.5vw] max-[600px]:w-[3.5vw] w-[1.3vw] rounded-full flex-shrink-0"
-                style={activeStyle}
+                style={{...activeStyle, filter: "url(#paint-grain)"}}
               />
             </div>
 
@@ -422,9 +425,12 @@ export default function Timeline({
             <div className="w-full absolute left-0 top-[49%] translate-y-[300%] flex items-center h-fit max-[600px]:translate-y-[200%]">
               <div
                 className="h-[1.1vw] max-[600px]:h-[3vw] max-[600px]:w-[3vw] w-[1.1vw] rounded-full flex-shrink-0 opacity-80"
-                style={socialStyle}
+                style={{...socialStyle, filter: "url(#paint-grain)"}}
               />
-              <div className="h-[3px] w-[0%] rounded-full social-line opacity-80" style={socialStyle} />
+              <div
+                className="h-[6px] w-[0%] rounded-full social-line opacity-80"
+                style={{...socialStyle, filter: "url(#paint-grain)"}}
+              />
               {/* Label da linha social */}
               <span
                 className="ml-[1vw] text-[.9vw] max-[600px]:text-[2.5vw] whitespace-nowrap opacity-50 font-[var(--font-chillax)] tracking-widest uppercase"
@@ -454,7 +460,7 @@ export default function Timeline({
                     <div className="w-full absolute left-0 bottom-0 top-0 h-full">
                       <div
                         className={`size-[1.3vw] max-[600px]:size-[3.5vw] translate-x-[-50%] relative aspect-square rounded-full jd-${item.id}`}
-                        style={activeStyle}
+                        style={{...activeStyle, filter: "url(#paint-grain)"}}
                       />
                       <div className={`h-[94%] w-[3px] origin-bottom rounded-full jl-${item.id}`} style={activeStyle} />
                     </div>
@@ -502,7 +508,7 @@ export default function Timeline({
                       />
                       <div
                         className={`size-[1.1vw] max-[600px]:size-[3vw] translate-x-[-50%] relative w-auto aspect-square rounded-full jd-${item.id} opacity-80`}
-                        style={socialStyle}
+                        style={{...socialStyle, filter: "url(#paint-grain)"}}
                       />
                     </div>
 

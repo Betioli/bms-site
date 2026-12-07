@@ -15,7 +15,6 @@ export default function Home() {
       <NotchNavbar />
       <Hero />
       <PortfolioSection />
-      {/* <TimelineSection /> */}
       <Jornada />
       <ServicesSection />
       <AboutSection />
