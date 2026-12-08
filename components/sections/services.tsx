@@ -1,24 +1,15 @@
 "use client";
 
-import {MotionConfig, motion} from "framer-motion";
+import {useState} from "react";
+import {motion, AnimatePresence, useReducedMotion} from "framer-motion";
+import {HoverSlider, HoverSliderImage, HoverSliderImageWrap, TextStaggerHover} from "@/components/ui/hover-slider";
+import {ScrambleLinkButton} from "@/components/ui/scramble-link-button";
+import {GradientBackground} from "@/components/ui/almoayyed";
+import {LightBeam} from "@/components/ui/light-beam";
 import {WHATSAPP_URL} from "@/lib/constants";
-import ScrambleLinkButton from "@/components/ui/scramble-link-button";
-import {
-  HoverSlider,
-  HoverSliderImage,
-  HoverSliderImageWrap,
-  TextStaggerHover,
-  useHoverSliderContext,
-} from "@/components/ui/hover-slider";
 
-interface ServiceSlide {
-  id: string;
-  title: string;
-  description: string;
-  imageUrl: string;
-}
-
-const SLIDES: ServiceSlide[] = [
+/* ── Dados dos slides ────────────────────────────────────────────────── */
+const SLIDES = [
   {
     id: "slide-1",
     title: "Google Meu Negócio",
@@ -53,113 +44,172 @@ const SLIDES: ServiceSlide[] = [
   },
 ];
 
-function ServiceTitlesList({slides}: {slides: ServiceSlide[]}) {
-  const {activeSlide, changeSlide} = useHoverSliderContext();
+/* ── Componente ──────────────────────────────────────────────────────── */
+export function ServicesSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const shouldReduce = useReducedMotion();
 
   return (
-    <div className="order-2 flex flex-col space-y-5 md:order-1 md:space-y-6">
-      {slides.map((slide, index) => {
-        const isActive = activeSlide === index;
-
-        return (
-          <div key={slide.id} className="flex flex-col items-start">
-            <button
-              type="button"
-              onClick={() => changeSlide(index)}
-              onFocus={() => changeSlide(index)}
-              onMouseEnter={() => changeSlide(index)}
-              aria-pressed={isActive}
-              className="min-h-[44px] w-full cursor-pointer rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FD0002]">
-              <TextStaggerHover
-                index={index}
-                text={slide.title}
-                className="cursor-pointer text-3xl font-bold uppercase tracking-tighter text-white md:text-4xl"
-                style={{
-                  fontFamily: "var(--font-familjen), var(--font-heading)",
-                }}
-              />
-            </button>
-
-            {isActive && (
-              <>
-                {/* Mobile: sempre visível abaixo do título ativo, sem fade */}
-                <p
-                  className="mt-2 text-sm leading-relaxed text-[#7A8CA9] md:hidden"
-                  style={{
-                    fontFamily: "var(--font-chillax), var(--font-body)",
-                  }}>
-                  {slide.description}
-                </p>
-
-                {/* Tablet/Desktop: fade-in suave de 0.3s */}
-                <motion.p
-                  key={`${slide.id}-desc`}
-                  initial={{opacity: 0, y: 6}}
-                  animate={{opacity: 1, y: 0}}
-                  transition={{duration: 0.3, ease: "easeOut"}}
-                  className="mt-2 hidden text-sm leading-relaxed text-[#7A8CA9] md:block"
-                  style={{
-                    fontFamily: "var(--font-chillax), var(--font-body)",
-                  }}>
-                  {slide.description}
-                </motion.p>
-              </>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-export default function ServicesSection() {
-  return (
-    <section id="servicos" aria-labelledby="servicos-heading" className="scroll-mt-24 bg-[#1E242D] py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* ── Cabeçalho ── */}
-        <div className="mb-12 text-center md:mb-16">
-          <div className="mb-4 inline-flex">
-            {/* <span
-              className="rounded-full border border-[#474F61]/50 bg-[#101319] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#7A8CA9]"
-              style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-              SERVIÇOS
-            </span> */}
-          </div>
-
+    <section
+      id="servicos"
+      className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32"
+      aria-label="Serviços da BMS">
+      <div className="absolute inset-0 z-0">
+        <GradientBackground className="h-full w-full" />
+      </div>
+      <div className="relative z-10 mx-auto max-w-6xl px-4">
+        {/* ── Cabeçalho ─────────────────────────────────────────── */}
+        <div className="mb-12 flex flex-col gap-3">
+          {/* <span className="text-xs uppercase tracking-widest text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
+            Serviços
+          </span> */}
           <h2
-            id="servicos-heading"
-            className="text-3xl font-bold text-white md:text-5xl"
-            style={{fontFamily: "var(--font-familjen), var(--font-heading)"}}>
-            Nossos serviços
+            className="text-3xl uppercase font-bold text-white md:text-3xl"
+            style={{fontFamily: "var(--font-accent)"}}>
+            Nossos Serviços
           </h2>
-
-          <p className="mt-4 text-base text-[#474F61]" style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
+          <p className="max-w-xl text-base text-[#474F61]" style={{fontFamily: "var(--font-body)"}}>
             Escolha por onde começar. Eu cuido do resto.
           </p>
         </div>
 
-        {/* ── HoverSlider adaptado ── */}
-        <MotionConfig reducedMotion="user">
-          <HoverSlider className="w-full">
-            <h3
-              className="mb-6 text-xs font-medium tracking-wide text-[#7A8CA9]"
-              style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
-              / serviços
-            </h3>
+        {/* ── Layout Mobile ──────────────────────────────────────── */}
+        {/*  Imagem no topo, lista de títulos abaixo, description     */}
+        {/*  sem fade (simplificação para toque).                     */}
+        <div className="md:hidden">
+          {/* Imagem ativa */}
+          <div className="mb-6 h-48 w-full overflow-hidden rounded-xl">
+            <img
+              src={SLIDES[activeIndex].imageUrl}
+              alt={SLIDES[activeIndex].title}
+              className="h-full w-full object-cover"
+            />
+          </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center md:gap-12">
-              <ServiceTitlesList slides={SLIDES} />
+          {/* Títulos clicáveis */}
+          <div className="flex flex-col gap-1">
+            {SLIDES.map((slide, index) => (
+              <div
+                key={slide.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setActiveIndex(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveIndex(index);
+                  }
+                }}
+                aria-pressed={activeIndex === index}
+                className="cursor-pointer select-none py-2">
+                <p
+                  className={[
+                    "text-2xl font-bold uppercase tracking-tighter text-white transition-opacity duration-200",
+                    activeIndex === index ? "opacity-100" : "opacity-30",
+                  ].join(" ")}
+                  style={{fontFamily: "var(--font-heading)"}}>
+                  {slide.title}
+                </p>
+                {activeIndex === index && (
+                  <p className="mt-1 text-sm text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
+                    {slide.description}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
 
-              <HoverSliderImageWrap className="order-1 w-full overflow-hidden rounded-xl border border-[#474F61]/40 bg-[#101319] md:order-2">
+        {/* ── Layout Desktop ─────────────────────────────────────── */}
+        {/*  Com prefers-reduced-motion: versão estática sem animação */}
+        {/*  de caracteres. Sem: HoverSlider completo.               */}
+
+        {shouldReduce ? (
+          /* Versão sem animação (prefers-reduced-motion) */
+          <div className="hidden md:flex md:items-start md:gap-12 lg:gap-20">
+            {/* Coluna de títulos */}
+            <div className="flex flex-1 flex-col gap-6">
+              <span className="text-xs tracking-wide text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
+                / serviços
+              </span>
+              {SLIDES.map((slide, index) => (
+                <div key={slide.id} onMouseEnter={() => setActiveIndex(index)} className="cursor-pointer">
+                  <p
+                    className={[
+                      "text-3xl font-bold uppercase tracking-tighter text-white transition-opacity duration-150 md:text-4xl",
+                      activeIndex === index ? "opacity-100" : "opacity-30",
+                    ].join(" ")}
+                    style={{fontFamily: "var(--font-heading)"}}>
+                    {slide.title}
+                  </p>
+                  {activeIndex === index && (
+                    <p className="mt-2 max-w-xs text-sm text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
+                      {slide.description}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Coluna de imagem */}
+            <div className="h-96 w-72 shrink-0 md:h-[480px] lg:w-96">
+              <div className="h-full overflow-hidden rounded-xl">
+                <img
+                  src={SLIDES[activeIndex].imageUrl}
+                  alt={`Serviço: ${SLIDES[activeIndex].title}`}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Versão animada — HoverSlider completo */
+          <HoverSlider className="hidden md:flex md:items-start md:gap-12 lg:gap-20">
+            {/* Coluna de títulos com TextStaggerHover */}
+            <div className="flex flex-1 flex-col gap-6">
+              <span className="text-xs tracking-wide text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
+                / serviços
+              </span>
+
+              {SLIDES.map((slide, index) => (
+                <div key={slide.id} onMouseEnter={() => setActiveIndex(index)} className="cursor-pointer">
+                  <TextStaggerHover
+                    index={index}
+                    text={slide.title}
+                    className="text-3xl font-bold uppercase tracking-tighter text-white md:text-4xl"
+                    style={{fontFamily: "var(--font-heading)"}}
+                  />
+
+                  {/* Descrição com fade-in suave (Framer Motion, 0.3s) */}
+                  <AnimatePresence initial={false}>
+                    {activeIndex === index && (
+                      <motion.p
+                        key={`desc-${slide.id}`}
+                        initial={{opacity: 0, height: 0}}
+                        animate={{opacity: 1, height: "auto"}}
+                        exit={{opacity: 0, height: 0}}
+                        transition={{duration: 0.3, ease: "easeOut"}}
+                        className="mt-2 max-w-xs overflow-hidden text-sm text-[#7A8CA9]"
+                        style={{fontFamily: "var(--font-body)"}}>
+                        {slide.description}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ))}
+            </div>
+
+            {/* Coluna de imagem com clip-path animado */}
+            <div className="h-96 w-72 shrink-0 md:h-[480px] lg:w-96">
+              <HoverSliderImageWrap className="h-full overflow-hidden rounded-xl">
                 {SLIDES.map((slide, index) => (
-                  <div key={slide.id} className="w-full">
+                  <div key={slide.id}>
                     <HoverSliderImage
                       index={index}
                       imageUrl={slide.imageUrl}
                       src={slide.imageUrl}
-                      alt={slide.title}
-                      initial={index === 0 ? "visible" : "hidden"}
-                      className="h-48 w-full object-cover md:h-96 md:max-h-[480px] lg:h-[440px]"
+                      alt={`Serviço: ${slide.title}`}
+                      className="size-full object-cover"
                       loading="eager"
                       decoding="async"
                     />
@@ -168,25 +218,21 @@ export default function ServicesSection() {
               </HoverSliderImageWrap>
             </div>
           </HoverSlider>
-        </MotionConfig>
+        )}
 
-        {/* ── CTA ── */}
-        <div className="mt-14 flex flex-col items-center gap-4 text-center">
-          <p className="text-sm text-[#474F61]" style={{fontFamily: "var(--font-chillax), var(--font-body)"}}>
+        {/* ── CTA ───────────────────────────────────────────────── */}
+        <div className="mt-12 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <p className="text-sm text-[#474F61]" style={{fontFamily: "var(--font-body)"}}>
             Qual desses faz sentido para o seu negócio?
           </p>
-
+          <LightBeam />
           <ScrambleLinkButton
             btnText="Me chama no WhatsApp"
             href={WHATSAPP_URL}
-            linkProps={{
-              target: "_blank",
-              rel: "noopener noreferrer",
-            }}
-            showArrow
             hoverColor="#FFFFFF"
-            data-track="whatsapp_click"
+            showArrow
             className="chanfro min-h-[44px] justify-center bg-[#FD0002] px-6 py-3 font-normal text-white transition-colors hover:bg-[#B30715] hover:!text-white w-full sm:w-auto"
+            data-track="whatsapp_click"
             data-location="services"
           />
         </div>

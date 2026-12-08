@@ -3,7 +3,7 @@ import Hero from "@/components/sections/hero";
 import PortfolioSection from "@/components/sections/portfolio";
 // import TimelineSection from "@/components/sections/timeline";
 import Jornada from "@/components/sections/jornada";
-import ServicesSection from "@/components/sections/services";
+import {ServicesSection} from "@/components/sections/services";
 import AboutSection from "@/components/sections/about";
 import FaqSection from "@/components/sections/faq";
 import Footer from "@/components/layout/footer";

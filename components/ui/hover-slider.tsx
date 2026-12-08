@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {type HTMLMotionProps, MotionConfig, motion} from "framer-motion";
+import {HTMLMotionProps, MotionConfig, motion} from "framer-motion"; // fonte: "motion/react" no esqueleto — ajustado para o pacote do projeto
 import {cn} from "@/lib/utils";
 
 interface TextStaggerHoverProps {
@@ -32,7 +32,7 @@ function splitText(text: string) {
 
 const HoverSliderContext = React.createContext<HoverSliderContextValue | undefined>(undefined);
 
-export function useHoverSliderContext() {
+function useHoverSliderContext() {
   const context = React.useContext(HoverSliderContext);
 
   if (context === undefined) {
@@ -70,14 +70,12 @@ export const TextStaggerHover = React.forwardRef<
 >(({text, index, children, className, ...props}, ref) => {
   const {activeSlide, changeSlide} = useHoverSliderContext();
 
-  const {words} = splitText(text);
+  const {characters} = splitText(text);
   const isActive = activeSlide === index;
 
   const handleMouse = () => {
     changeSlide(index);
   };
-
-  let globalCharIndex = 0;
 
   return (
     <span
@@ -85,48 +83,34 @@ export const TextStaggerHover = React.forwardRef<
       className={cn("relative inline-block origin-bottom overflow-hidden", className)}
       onMouseEnter={handleMouse}
       {...props}>
-      {words.map((word, wordIndex) => {
-        const wordChars = word.split("");
-        const isLastWord = wordIndex === words.length - 1;
+      {characters.map((char, charIndex) => (
+        <span key={`${char}-${charIndex}`} className="relative inline-block overflow-hidden">
+          <MotionConfig
+            transition={{
+              delay: charIndex * 0.025,
+              duration: 0.3,
+              ease: [0.25, 0.46, 0.45, 0.94],
+            }}>
+            {/* Estado inativo — opacity-30 (esqueleto original: 20; ajustado para leitura no fundo escuro) */}
+            <motion.span
+              className="inline-block opacity-30"
+              initial={{y: "0%"}}
+              animate={isActive ? {y: "-110%"} : {y: "0%"}}>
+              {char}
+              {char === " " && charIndex < characters.length - 1 && <>&nbsp;</>}
+            </motion.span>
 
-        return (
-          <span key={`${word}-${wordIndex}`} className="inline-block whitespace-nowrap">
-            {wordChars.map((char, localIdx) => {
-              const charIndex = globalCharIndex++;
-              const isTrailingSpace = isLastWord && localIdx === wordChars.length - 1;
-
-              if (isTrailingSpace && char === " ") {
-                return null;
-              }
-
-              return (
-                <span key={`${char}-${charIndex}`} className="relative inline-block overflow-hidden">
-                  <MotionConfig
-                    transition={{
-                      delay: charIndex * 0.025,
-                      duration: 0.3,
-                      ease: [0.25, 0.46, 0.45, 0.94],
-                    }}>
-                    <motion.span
-                      className="inline-block opacity-30"
-                      initial={{y: "0%"}}
-                      animate={isActive ? {y: "-110%"} : {y: "0%"}}>
-                      {char === " " ? <>&nbsp;</> : char}
-                    </motion.span>
-
-                    <motion.span
-                      className="absolute left-0 top-0 inline-block opacity-100"
-                      initial={{y: "110%"}}
-                      animate={isActive ? {y: "0%"} : {y: "110%"}}>
-                      {char === " " ? <>&nbsp;</> : char}
-                    </motion.span>
-                  </MotionConfig>
-                </span>
-              );
-            })}
-          </span>
-        );
-      })}
+            {/* Estado ativo */}
+            <motion.span
+              className="absolute left-0 top-0 inline-block opacity-100"
+              initial={{y: "110%"}}
+              animate={isActive ? {y: "0%"} : {y: "110%"}}>
+              {char}
+              {char === " " && charIndex < characters.length - 1 && <>&nbsp;</>}
+            </motion.span>
+          </MotionConfig>
+        </span>
+      ))}
     </span>
   );
 });
