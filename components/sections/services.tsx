@@ -5,7 +5,7 @@ import {motion, AnimatePresence, useReducedMotion} from "framer-motion";
 import {HoverSlider, HoverSliderImage, HoverSliderImageWrap, TextStaggerHover} from "@/components/ui/hover-slider";
 import {ScrambleLinkButton} from "@/components/ui/scramble-link-button";
 import {GradientBackground} from "@/components/ui/almoayyed";
-import {LightBeam} from "@/components/ui/light-beam";
+import {CursorLanternBeam} from "@/components/ui/light-beam";
 import {WHATSAPP_URL} from "@/lib/constants";
 
 /* ── Dados dos slides ────────────────────────────────────────────────── */
@@ -64,8 +64,8 @@ export function ServicesSection() {
             Serviços
           </span> */}
           <h2
-            className="text-3xl uppercase font-bold text-white md:text-3xl"
-            style={{fontFamily: "var(--font-accent)"}}>
+            className="text-1xl uppercase font-light text-white md:text-1xl"
+            style={{fontFamily: "var(--font-heading)"}}>
             Nossos Serviços
           </h2>
           <p className="max-w-xl text-base text-[#474F61]" style={{fontFamily: "var(--font-body)"}}>
@@ -221,11 +221,11 @@ export function ServicesSection() {
         )}
 
         {/* ── CTA ───────────────────────────────────────────────── */}
-        <div className="mt-12 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <div className="mt-1 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <p className="text-sm text-[#474F61]" style={{fontFamily: "var(--font-body)"}}>
             Qual desses faz sentido para o seu negócio?
           </p>
-          <LightBeam />
+          <CursorLanternBeam />
           <ScrambleLinkButton
             btnText="Me chama no WhatsApp"
             href={WHATSAPP_URL}
