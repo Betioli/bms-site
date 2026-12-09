@@ -4,7 +4,6 @@ import {useState} from "react";
 import {motion, AnimatePresence, useReducedMotion} from "framer-motion";
 import {HoverSlider, HoverSliderImage, HoverSliderImageWrap, TextStaggerHover} from "@/components/ui/hover-slider";
 import {ScrambleLinkButton} from "@/components/ui/scramble-link-button";
-import {GradientBackground} from "@/components/ui/almoayyed";
 import {CursorLanternBeam} from "@/components/ui/light-beam";
 import {WHATSAPP_URL} from "@/lib/constants";
 
@@ -20,7 +19,7 @@ const SLIDES = [
   },
   {
     id: "slide-2",
-    title: "Criação de Site",
+    title: "Site/Landing Page ",
     description:
       "Uma página que trabalha por você enquanto você dorme. Domínio, hospedagem e integração inclusos no primeiro ano.",
     imageUrl:
@@ -52,23 +51,18 @@ export function ServicesSection() {
   return (
     <section
       id="servicos"
-      className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-white py-24 text-black md:py-32"
       aria-label="Serviços da BMS">
-      <div className="absolute inset-0 z-0">
-        <GradientBackground className="h-full w-full" />
-      </div>
       <div className="relative z-10 mx-auto max-w-6xl px-4">
         {/* ── Cabeçalho ─────────────────────────────────────────── */}
         <div className="mb-12 flex flex-col gap-3">
           {/* <span className="text-xs uppercase tracking-widest text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
             Serviços
           </span> */}
-          <h2
-            className="text-1xl uppercase font-light text-white md:text-1xl"
-            style={{fontFamily: "var(--font-heading)"}}>
-            Nossos Serviços
+          <h2 className="text-1xl uppercase font-normal md:text-1xl" style={{fontFamily: "var(--font-heading)"}}>
+            / Nossos.Serviços
           </h2>
-          <p className="max-w-xl text-base text-[#474F61]" style={{fontFamily: "var(--font-body)"}}>
+          <p className="max-w-xl text-base text-black" style={{fontFamily: "var(--font-body)"}}>
             Escolha por onde começar. Eu cuido do resto.
           </p>
         </div>
@@ -104,14 +98,14 @@ export function ServicesSection() {
                 className="cursor-pointer select-none py-2">
                 <p
                   className={[
-                    "text-2xl font-bold uppercase tracking-tighter text-white transition-opacity duration-200",
+                    "text-2xl font-bold uppercase tracking-tighter text-black transition-opacity duration-200",
                     activeIndex === index ? "opacity-100" : "opacity-30",
                   ].join(" ")}
                   style={{fontFamily: "var(--font-heading)"}}>
                   {slide.title}
                 </p>
                 {activeIndex === index && (
-                  <p className="mt-1 text-sm text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
+                  <p className="mt-1 text-sm text-black" style={{fontFamily: "var(--font-body)"}}>
                     {slide.description}
                   </p>
                 )}
@@ -129,21 +123,21 @@ export function ServicesSection() {
           <div className="hidden md:flex md:items-start md:gap-12 lg:gap-20">
             {/* Coluna de títulos */}
             <div className="flex flex-1 flex-col gap-6">
-              <span className="text-xs tracking-wide text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
-                / serviços
-              </span>
+              {/* <span className="text-xs tracking-wide text-black" style={{fontFamily: "var(--font-accent)"}}>
+                / serviço
+              </span> */}
               {SLIDES.map((slide, index) => (
                 <div key={slide.id} onMouseEnter={() => setActiveIndex(index)} className="cursor-pointer">
                   <p
                     className={[
-                      "text-3xl font-bold uppercase tracking-tighter text-white transition-opacity duration-150 md:text-4xl",
+                      "text-3xl font-bold uppercase tracking-tighter text-black transition-opacity duration-150 md:text-4xl",
                       activeIndex === index ? "opacity-100" : "opacity-30",
                     ].join(" ")}
                     style={{fontFamily: "var(--font-heading)"}}>
                     {slide.title}
                   </p>
                   {activeIndex === index && (
-                    <p className="mt-2 max-w-xs text-sm text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
+                    <p className="mt-2 max-w-xs text-sm text-black" style={{fontFamily: "var(--font-body)"}}>
                       {slide.description}
                     </p>
                   )}
@@ -167,16 +161,16 @@ export function ServicesSection() {
           <HoverSlider className="hidden md:flex md:items-start md:gap-12 lg:gap-20">
             {/* Coluna de títulos com TextStaggerHover */}
             <div className="flex flex-1 flex-col gap-6">
-              <span className="text-xs tracking-wide text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
+              {/* <span className="text-xs tracking-wide text-black" style={{fontFamily: "var(--font-body)"}}>
                 / serviços
-              </span>
+              </span> */}
 
               {SLIDES.map((slide, index) => (
                 <div key={slide.id} onMouseEnter={() => setActiveIndex(index)} className="cursor-pointer">
                   <TextStaggerHover
                     index={index}
                     text={slide.title}
-                    className="text-3xl font-bold uppercase tracking-tighter text-white md:text-4xl"
+                    className="text-3xl font-bold uppercase tracking-tighter text-black md:text-4xl"
                     style={{fontFamily: "var(--font-heading)"}}
                   />
 
@@ -189,7 +183,7 @@ export function ServicesSection() {
                         animate={{opacity: 1, height: "auto"}}
                         exit={{opacity: 0, height: 0}}
                         transition={{duration: 0.3, ease: "easeOut"}}
-                        className="mt-2 max-w-xs overflow-hidden text-sm text-[#7A8CA9]"
+                        className="mt-2 max-w-xs overflow-hidden text-sm text-black"
                         style={{fontFamily: "var(--font-body)"}}>
                         {slide.description}
                       </motion.p>
@@ -222,7 +216,7 @@ export function ServicesSection() {
 
         {/* ── CTA ───────────────────────────────────────────────── */}
         <div className="mt-1 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-          <p className="text-sm text-[#474F61]" style={{fontFamily: "var(--font-body)"}}>
+          <p className="text-sm text-black" style={{fontFamily: "var(--font-body)"}}>
             Qual desses faz sentido para o seu negócio?
           </p>
           <CursorLanternBeam />

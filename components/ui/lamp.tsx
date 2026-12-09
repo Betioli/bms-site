@@ -1,41 +1,89 @@
 "use client";
+import React from "react";
+import {motion} from "framer-motion";
+import {cn} from "@/lib/utils";
 
-import type {ReactNode} from "react";
-import {motion, useReducedMotion} from "framer-motion";
-
-export function LampContainer({children}: {children: ReactNode}) {
-  const prefersReducedMotion = useReducedMotion();
-
+export function LampDemo() {
   return (
-    <div className="relative flex min-h-[340px] items-end justify-center overflow-hidden bg-[#101319] px-4 pb-12 pt-32 md:min-h-[400px] md:pb-16">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[280px] overflow-hidden md:h-[330px]">
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1200 360" preserveAspectRatio="none">
-          <defs>
-            <radialGradient id="bms-lamp-cone" cx="50%" cy="0%" r="83%" gradientTransform="scale(1 1.8)">
-              <stop offset="0%" stopColor="#FD0002" stopOpacity="0.3" />
-              <stop offset="42%" stopColor="#FD0002" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#FD0002" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="bms-lamp-line" x1="0" x2="1">
-              <stop offset="0%" stopColor="#B30715" stopOpacity="0" />
-              <stop offset="50%" stopColor="#B30715" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#B30715" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M0 0h1200v325c-170 22-339 30-600 30S170 347 0 325z" fill="url(#bms-lamp-cone)" />
-          <path d="M0 325c170 22 339 30 600 30s430-8 600-30" fill="none" stroke="url(#bms-lamp-line)" strokeWidth="1" />
-        </svg>
-      </div>
-      <motion.div
-        initial={prefersReducedMotion ? false : {opacity: 0, y: 24}}
+    <LampContainer>
+      <motion.h1
+        initial={{opacity: 0.5, y: 100}}
         whileInView={{opacity: 1, y: 0}}
-        viewport={{once: true, amount: 0.5}}
-        transition={prefersReducedMotion ? {duration: 0} : {duration: 0.7, ease: "easeOut"}}
-        className="relative z-10 mx-auto w-full max-w-3xl text-center">
-        {children}
-      </motion.div>
-    </div>
+        transition={{
+          delay: 0.3,
+          duration: 0.8,
+          ease: "easeInOut",
+        }}
+        className="mt-8 bg-gradient-to-br from-slate-300 to-slate-500 py-4 bg-clip-text text-center font-[family-name:var(--font-familjen)] text-4xl font-medium tracking-tight text-transparent md:text-7xl">
+        Perguntas frequentes <br />
+        <span className="font-[family-name:var(--font-chillax)] text-base font-normal tracking-normal md:text-xl">
+          Dúvidas que todo dono de negócio tem antes de começar.
+        </span>
+      </motion.h1>
+    </LampContainer>
   );
 }
+
+export const LampContainer = ({children, className}: {children: React.ReactNode; className?: string}) => {
+  return (
+    <div className={cn("relative isolate w-full overflow-hidden bg-black z-0", className)}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 flex h-[480px] w-full items-center justify-center isolate overflow-hidden">
+        <motion.div
+          initial={{opacity: 0.5, width: "25rem"}}
+          whileInView={{opacity: 1, width: "40rem"}}
+          transition={{
+            delay: 0.3,
+            duration: 0.8,
+            ease: "easeInOut",
+          }}
+          style={{
+            backgroundImage: `conic-gradient(var(--conic-position), var(--tw-gradient-stops, var(--tw-gradient-from), var(--tw-gradient-via, transparent), var(--tw-gradient-to)))`,
+          }}
+          className="absolute inset-auto right-1/2 h-56 overflow-visible w-[30rem] bg-gradient-conic from-cyan-500 via-transparent to-transparent text-white [--conic-position:from_70deg_at_center_top]">
+          <div className="absolute  w-[100%] left-0 bg-black h-40 bottom-0 z-20 [mask-image:linear-gradient(to_top,white,transparent)]" />
+          <div className="absolute  w-40 h-[100%] left-0 bg-black  bottom-0 z-20 [mask-image:linear-gradient(to_right,white,transparent)]" />
+        </motion.div>
+        <motion.div
+          initial={{opacity: 0.5, width: "25rem"}}
+          whileInView={{opacity: 1, width: "40rem"}}
+          transition={{
+            delay: 0.3,
+            duration: 0.8,
+            ease: "easeInOut",
+          }}
+          style={{
+            backgroundImage: `conic-gradient(var(--conic-position), var(--tw-gradient-stops, var(--tw-gradient-from), var(--tw-gradient-via, transparent), var(--tw-gradient-to)))`,
+          }}
+          className="absolute inset-auto left-1/2 h-56 w-[30rem] bg-gradient-conic from-transparent via-transparent to-cyan-500 text-white [--conic-position:from_290deg_at_center_top]">
+          <div className="absolute  w-40 h-[100%] right-0 bg-black  bottom-0 z-20 [mask-image:linear-gradient(to_left,white,transparent)]" />
+          <div className="absolute  w-[100%] right-0 bg-black h-40 bottom-0 z-20 [mask-image:linear-gradient(to_top,white,transparent)]" />
+        </motion.div>
+        <div className="absolute top-1/2 h-48 w-full translate-y-12 scale-x-150 bg-black blur-2xl"></div>
+        <div className="absolute top-1/2 z-50 h-48 w-full bg-transparent opacity-10 backdrop-blur-md"></div>
+        <div className="absolute inset-auto z-50 h-36 w-[28rem] -translate-y-1/2 rounded-full bg-cyan-500 opacity-50 blur-3xl"></div>
+        <motion.div
+          initial={{width: "8rem"}}
+          whileInView={{width: "16rem"}}
+          transition={{
+            delay: 0.3,
+            duration: 0.8,
+            ease: "easeInOut",
+          }}
+          className="absolute inset-auto z-30 h-36 w-64 -translate-y-[6rem] rounded-full bg-cyan-400 blur-2xl"></motion.div>
+        <motion.div
+          initial={{width: "15rem"}}
+          whileInView={{width: "30rem"}}
+          transition={{
+            delay: 0.3,
+            duration: 0.8,
+            ease: "easeInOut",
+          }}
+          className="absolute inset-auto z-50 h-0.5 w-[30rem] -translate-y-[7rem] bg-cyan-400 "></motion.div>
+
+        <div className="absolute inset-auto z-40 h-44 w-full -translate-y-[12.5rem] bg-black "></div>
+      </div>
+
+      <div className="relative z-50 flex w-full flex-col items-center">{children}</div>
+    </div>
+  );
+};

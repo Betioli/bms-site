@@ -48,31 +48,37 @@ const questions = [
 
 export default function FaqSection() {
   return (
-    <section id="faq" className="scroll-mt-24 bg-[#101319]">
+    <section id="faq" className="scroll-mt-24 bg-black">
       <LampContainer>
-        <h2 className="font-heading text-3xl font-bold text-white md:text-5xl">Perguntas frequentes</h2>
-        <p className="mt-4 font-body text-base text-[#7A8CA9]">
-          Dúvidas que todo dono de negócio tem antes de começar.
-        </p>
-      </LampContainer>
+        <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-[250px] md:px-8">
+          <header className="text-center">
+            <h2 className="font-accent uppercase text-2xl font-bold text-white md:text-5xl">Perguntas frequentes</h2>
+            <p className="mt-3 font-body text-base text-white/70">
+              Dúvidas que todo dono de negócio tem antes de começar.
+            </p>
+          </header>
 
-      <div className="mx-auto max-w-3xl px-4 pb-24 md:px-8">
-        <Accordion type="single" collapsible defaultValue="item-1">
-          {questions.map(({value, question, answer}, index) => (
-            <AccordionItem
-              key={value}
-              value={value}
-              className={`border-[#1E242D] ${index === questions.length - 1 ? "border-b-0" : "border-b"}`}>
-              <AccordionTrigger className="font-body text-base text-white transition-colors duration-200 hover:text-[#FD0002] data-[state=open]:text-white md:text-lg [&>svg]:text-[#474F61]">
-                {question}
-              </AccordionTrigger>
-              <AccordionContent className="pb-4 font-body text-sm text-[#7A8CA9] md:text-base">
-                {answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
+          <Accordion type="single" collapsible defaultValue="item-1" className="mt-8">
+            {questions.map(({value, question, answer}, index) => (
+              <AccordionItem
+                key={value}
+                value={value}
+                className={`border-white/15 ${index === questions.length - 1 ? "border-b-0" : "border-b"}`}>
+                <AccordionTrigger
+                  className="font-body text-white transition-colors duration-200 hover:text-white data-[state=open]:text-white [&>svg]:text-white/60"
+                  style={{fontSize: "15px", fontWeight: 400}}>
+                  {question}
+                </AccordionTrigger>
+                <AccordionContent
+                  className="pb-4 font-body text-sm text-white/70 md:text-base"
+                  style={{fontSize: "12px", fontWeight: 300}}>
+                  {answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </LampContainer>
     </section>
   );
 }

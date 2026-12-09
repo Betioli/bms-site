@@ -57,6 +57,12 @@ const BMS_OPEN_ROLES: OpenRole[] = [
 export default function AboutSection() {
   return (
     <div id="sobre" className="scroll-mt-24 bg-[#101319]">
+      <style jsx global>{`
+        #sobre .dtr-cta {
+          border-radius: 5px;
+          clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+      `}</style>
       <DuotoneTeamRoster
         eyebrow="Conheça"
         title={"A\nequipe"}
