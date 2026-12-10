@@ -376,7 +376,7 @@ export function ServicesTelemetryBackground({
       </div>
 
       {/* Coluna de binários central */}
-      <div className="absolute left-[57%] top-[34%] hidden -translate-x-1/2 flex-col gap-1.5 lg:flex">
+      <div className="absolute left-[57%] top-[34%] hidden -translate-x-1/2 scale-[1.3] flex-col gap-1.5 lg:flex">
         {frames.col.map((colFrames, i) => (
           <BinaryBlock key={i} frames={colFrames} period={6200 + i * 1300} delay={i * 90} />
         ))}
@@ -394,7 +394,7 @@ export function ServicesTelemetryBackground({
       </div>
 
       {/* Base-centro */}
-      <div className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 lg:block">
+      <div className="absolute bottom-34 left-1/2 hidden -translate-x-1/2 lg:block">
         <Tag text={view.serp} length={SLOT_LEN.serp} delay={150} />
       </div>
     </div>

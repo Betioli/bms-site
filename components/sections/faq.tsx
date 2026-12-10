@@ -48,8 +48,54 @@ const questions = [
 
 export default function FaqSection() {
   return (
-    <section id="faq" className="scroll-mt-24 bg-black">
-      <LampContainer>
+    <section
+      id="faq"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[#181A20]"
+      style={{
+        backgroundImage: "radial-gradient(ellipse 90% 70% at 50% 0%, #262932 0%, #1B1D24 55%, #121419 100%)",
+      }}>
+      {/* Textura matte sutil (fundo cinza fosco, sem card elevado) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.025]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+        }}
+      />
+
+      {/* ── Suporte (Calha) + Cabo e Tomada ancorados exatamente na barra física de LED ── */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-col items-center">
+        {/* Cabo orgânico + Tomada fixada na borda superior da seção */}
+        <svg
+          width="160"
+          height="118"
+          viewBox="0 0 160 118"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="overflow-visible">
+          {/* Placa da tomada fixada no topo */}
+          <rect x="108" y="0" width="24" height="5" rx="1" fill="#D1D5DB" />
+          {/* Plugue escuro encaixado na tomada */}
+          <rect x="115" y="5" width="10" height="8" rx="1.5" fill="#121419" />
+          {/* Fio descendo com a curva solta até o centro da calha da barra */}
+          <path
+            d="M 120 13 L 120 68 C 120 102, 96 102, 96 84 C 96 70, 80 70, 80 88 L 80 118"
+            stroke="#121419"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        {/* Calha / Perfil metálico horizontal: largura exata da barra física (30rem / 480px), não do cone de luz */}
+        <div className="relative h-[6px] w-[18rem] max-w-[82vw] rounded-t-[3px] border-x border-t border-white/15 bg-gradient-to-b from-[#252934] to-[#121419] shadow-[0_-4px_12px_rgba(0,0,0,0.6)] md:w-[30rem]">
+          {/* Presilhas/tampas laterais que delimitam exatamente o fim da barra */}
+          <span className="absolute -left-[2px] top-0 h-[8px] w-[4px] rounded-l-[2px] border-l border-t border-white/20 bg-[#1B1E26]" />
+          <span className="absolute -right-[2px] top-0 h-[8px] w-[4px] rounded-r-[2px] border-r border-t border-white/20 bg-[#1B1E26]" />
+        </div>
+      </div>
+
+      {/* LampContainer 100% original (mix-blend-screen funde o fundo preto da luz ao cinza sem recorte quadrado) */}
+      <LampContainer className="mix-blend-screen">
         <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-[250px] md:px-8">
           <header className="text-center">
             <h2 className="font-accent uppercase text-2xl font-bold text-white md:text-5xl">Perguntas frequentes</h2>
