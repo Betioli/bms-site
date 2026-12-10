@@ -5,6 +5,7 @@ import {motion, AnimatePresence, useReducedMotion} from "framer-motion";
 import {HoverSlider, HoverSliderImage, HoverSliderImageWrap, TextStaggerHover} from "@/components/ui/hover-slider";
 import {ScrambleLinkButton} from "@/components/ui/scramble-link-button";
 import {CursorLanternBeam} from "@/components/ui/light-beam";
+import {ServicesTelemetryBackground, SERVICE_KEYS} from "@/components/ui/services-telemetry-background";
 import {WHATSAPP_URL} from "@/lib/constants";
 
 /* ── Dados dos slides ────────────────────────────────────────────────── */
@@ -51,19 +52,20 @@ export function ServicesSection() {
   return (
     <section
       id="servicos"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-white py-24 text-black md:py-32"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-white py-12 text-black md:py-16"
       aria-label="Serviços da BMS">
+      <ServicesTelemetryBackground activeService={SERVICE_KEYS[activeIndex]} tone="light" />
       <div className="relative z-10 mx-auto max-w-6xl px-4">
         {/* ── Cabeçalho ─────────────────────────────────────────── */}
         <div className="mb-12 flex flex-col gap-3">
           {/* <span className="text-xs uppercase tracking-widest text-[#7A8CA9]" style={{fontFamily: "var(--font-body)"}}>
             Serviços
           </span> */}
-          <h2 className="text-1xl uppercase font-normal md:text-1xl" style={{fontFamily: "var(--font-heading)"}}>
-            / Nossos.Serviços
+          <h2 className="text-2xl uppercase font-bold md:text-2xl" style={{fontFamily: "var(--font-heading)"}}>
+            {"</>Nossos.Serviços"}
           </h2>
-          <p className="max-w-xl text-base text-black" style={{fontFamily: "var(--font-body)"}}>
-            Escolha por onde começar. Eu cuido do resto.
+          <p className="max-w-xl text-base text-black" style={{fontFamily: "var(--font-body)", fontSize: "12px"}}>
+            Escolha por onde começar. Nós cuidamos do resto.
           </p>
         </div>
 
@@ -122,27 +124,44 @@ export function ServicesSection() {
           /* Versão sem animação (prefers-reduced-motion) */
           <div className="hidden md:flex md:items-start md:gap-12 lg:gap-20">
             {/* Coluna de títulos */}
-            <div className="flex flex-1 flex-col gap-6">
-              {/* <span className="text-xs tracking-wide text-black" style={{fontFamily: "var(--font-accent)"}}>
+            <div className="flex min-h-[480px] flex-1 flex-col justify-between">
+              <div className="flex flex-col gap-6">
+                {/* <span className="text-xs tracking-wide text-black" style={{fontFamily: "var(--font-accent)"}}>
                 / serviço
               </span> */}
-              {SLIDES.map((slide, index) => (
-                <div key={slide.id} onMouseEnter={() => setActiveIndex(index)} className="cursor-pointer">
-                  <p
-                    className={[
-                      "text-3xl font-bold uppercase tracking-tighter text-black transition-opacity duration-150 md:text-4xl",
-                      activeIndex === index ? "opacity-100" : "opacity-30",
-                    ].join(" ")}
-                    style={{fontFamily: "var(--font-heading)"}}>
-                    {slide.title}
-                  </p>
-                  {activeIndex === index && (
-                    <p className="mt-2 max-w-xs text-sm text-black" style={{fontFamily: "var(--font-body)"}}>
-                      {slide.description}
+                {SLIDES.map((slide, index) => (
+                  <div key={slide.id} onMouseEnter={() => setActiveIndex(index)} className="cursor-pointer">
+                    <p
+                      className={[
+                        "text-3xl font-bold uppercase tracking-tighter text-black transition-opacity duration-150 md:text-4xl",
+                        activeIndex === index ? "opacity-100" : "opacity-30",
+                      ].join(" ")}
+                      style={{fontFamily: "var(--font-heading)"}}>
+                      {slide.title}
                     </p>
-                  )}
-                </div>
-              ))}
+                    {activeIndex === index && (
+                      <p className="mt-2 max-w-xs text-sm text-black" style={{fontFamily: "var(--font-body)"}}>
+                        {slide.description}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-end">
+                <p className="text-sm text-black" style={{fontFamily: "var(--font-body)"}}>
+                  Qual desses faz sentido para o seu negócio?
+                </p>
+                <CursorLanternBeam />
+                <ScrambleLinkButton
+                  btnText="Me chama no WhatsApp"
+                  href={WHATSAPP_URL}
+                  hoverColor="#FFFFFF"
+                  showArrow
+                  className="chanfro min-h-[44px] justify-center bg-[#FD0002] px-6 py-3 font-normal uppercase text-white transition-colors hover:bg-[#B30715] hover:!text-white w-full sm:w-auto"
+                  data-track="whatsapp_click"
+                  data-location="services"
+                />
+              </div>
             </div>
 
             {/* Coluna de imagem */}
@@ -160,37 +179,54 @@ export function ServicesSection() {
           /* Versão animada — HoverSlider completo */
           <HoverSlider className="hidden md:flex md:items-start md:gap-12 lg:gap-20">
             {/* Coluna de títulos com TextStaggerHover */}
-            <div className="flex flex-1 flex-col gap-6">
-              {/* <span className="text-xs tracking-wide text-black" style={{fontFamily: "var(--font-body)"}}>
+            <div className="flex min-h-[480px] flex-1 flex-col justify-between">
+              <div className="flex flex-col gap-6">
+                {/* <span className="text-xs tracking-wide text-black" style={{fontFamily: "var(--font-body)"}}>
                 / serviços
               </span> */}
 
-              {SLIDES.map((slide, index) => (
-                <div key={slide.id} onMouseEnter={() => setActiveIndex(index)} className="cursor-pointer">
-                  <TextStaggerHover
-                    index={index}
-                    text={slide.title}
-                    className="text-3xl font-bold uppercase tracking-tighter text-black md:text-4xl"
-                    style={{fontFamily: "var(--font-heading)"}}
-                  />
+                {SLIDES.map((slide, index) => (
+                  <div key={slide.id} onMouseEnter={() => setActiveIndex(index)} className="cursor-pointer">
+                    <TextStaggerHover
+                      index={index}
+                      text={slide.title}
+                      className="text-3xl font-bold uppercase tracking-tighter text-black md:text-4xl"
+                      style={{fontFamily: "var(--font-heading)"}}
+                    />
 
-                  {/* Descrição com fade-in suave (Framer Motion, 0.3s) */}
-                  <AnimatePresence initial={false}>
-                    {activeIndex === index && (
-                      <motion.p
-                        key={`desc-${slide.id}`}
-                        initial={{opacity: 0, height: 0}}
-                        animate={{opacity: 1, height: "auto"}}
-                        exit={{opacity: 0, height: 0}}
-                        transition={{duration: 0.3, ease: "easeOut"}}
-                        className="mt-2 max-w-xs overflow-hidden text-sm text-black"
-                        style={{fontFamily: "var(--font-body)"}}>
-                        {slide.description}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ))}
+                    {/* Descrição com fade-in suave (Framer Motion, 0.3s) */}
+                    <AnimatePresence initial={false}>
+                      {activeIndex === index && (
+                        <motion.p
+                          key={`desc-${slide.id}`}
+                          initial={{opacity: 0, height: 0}}
+                          animate={{opacity: 1, height: "auto"}}
+                          exit={{opacity: 0, height: 0}}
+                          transition={{duration: 0.3, ease: "easeOut"}}
+                          className="mt-2 max-w-xs overflow-hidden text-sm text-black"
+                          style={{fontFamily: "var(--font-body)"}}>
+                          {slide.description}
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-end">
+                <p className="text-sm text-black" style={{fontFamily: "var(--font-body)"}}>
+                  Qual desses faz sentido para o seu negócio?
+                </p>
+                <CursorLanternBeam />
+                <ScrambleLinkButton
+                  btnText="Me chama no WhatsApp"
+                  href={WHATSAPP_URL}
+                  hoverColor="#FFFFFF"
+                  showArrow
+                  className="chanfro min-h-[44px] justify-center bg-[#FD0002] px-6 py-3 font-normal uppercase text-white transition-colors hover:bg-[#B30715] hover:!text-white w-full sm:w-auto"
+                  data-track="whatsapp_click"
+                  data-location="services"
+                />
+              </div>
             </div>
 
             {/* Coluna de imagem com clip-path animado */}
@@ -215,7 +251,7 @@ export function ServicesSection() {
         )}
 
         {/* ── CTA ───────────────────────────────────────────────── */}
-        <div className="mt-1 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <div className="mt-1 flex flex-col items-start gap-3 sm:flex-row sm:items-end md:hidden">
           <p className="text-sm text-black" style={{fontFamily: "var(--font-body)"}}>
             Qual desses faz sentido para o seu negócio?
           </p>
